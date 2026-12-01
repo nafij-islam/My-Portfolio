@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, X, Send, Sparkles } from "lucide-react";
+import { Bot, X, Send, Sparkles, Mic } from "lucide-react";
 import gsap from "gsap";
+import VoiceAssistant from "@/components/ui/VoiceAssistant";
 
-// Suggestions to help the user get started
 const SUGGESTIONS = [
   { text: "Tell me about Nafij", label: "Who is Nafij?" },
   { text: "Show me your projects", label: "Recent Projects" },
@@ -19,16 +19,22 @@ interface Message {
   content: string;
 }
 
+const VOICE_ASSISTANT_ENABLED =
+  process.env.NEXT_PUBLIC_VOICE_ASSISTANT_ENABLED !== "false";
+
 export default function AIChatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mode, setMode] = useState<"voice" | "text">(
+    VOICE_ASSISTANT_ENABLED ? "voice" : "text"
+  );
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  
+
+  const hasGreetedRef = useRef(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Floating & Glowing animation using GSAP (same style as WhatsAppFloat)
   useEffect(() => {
     const el = buttonRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -57,14 +63,12 @@ export default function AIChatbot() {
     };
   }, []);
 
-  // Auto-scroll to the bottom of messages
   useEffect(() => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isLoading]);
 
-  // Handle sending messages (both from input and suggestion clicks)
   const handleSendMessage = async (textToSend: string) => {
     if (!textToSend.trim() || isLoading) return;
 
@@ -84,7 +88,10 @@ export default function AIChatbot() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: updatedMessages.map(({ role, content }) => ({ role, content })),
+          messages: updatedMessages.map(({ role, content }) => ({
+            role,
+            content,
+          })),
         }),
       });
 
@@ -97,7 +104,6 @@ export default function AIChatbot() {
       let done = false;
       let assistantText = "";
 
-      // Add placeholder assistant message
       const assistantMessageId = (Date.now() + 1).toString();
       setMessages((prev) => [
         ...prev,
@@ -110,10 +116,12 @@ export default function AIChatbot() {
         if (value) {
           const chunk = decoder.decode(value);
           assistantText += chunk;
-          
+
           setMessages((prev) =>
             prev.map((msg) =>
-              msg.id === assistantMessageId ? { ...msg, content: assistantText } : msg
+              msg.id === assistantMessageId
+                ? { ...msg, content: assistantText }
+                : msg
             )
           );
         }
@@ -125,7 +133,8 @@ export default function AIChatbot() {
         {
           id: Date.now().toString(),
           role: "assistant",
-          content: "Sorry, I had trouble connecting. Please try again or contact Nafij directly at sahariannafis70@gmail.com.",
+          content:
+            "Sorry, I had trouble connecting. Please try again or contact Nafij directly at sahariannafis70@gmail.com.",
         },
       ]);
     } finally {
@@ -135,10 +144,9 @@ export default function AIChatbot() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    handleSendMessage(input);
+    void handleSendMessage(input);
   };
 
-  // Parse markdown [text](url) into clickable HTML links
   const renderMessageContent = (text: string) => {
     const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
     const parts = [];
@@ -146,7 +154,7 @@ export default function AIChatbot() {
     let match;
 
     while ((match = linkRegex.exec(text)) !== null) {
-      const [_, linkText, url] = match;
+      const [, linkText, url] = match;
       const index = match.index;
 
       if (index > lastIndex) {
@@ -211,7 +219,7 @@ export default function AIChatbot() {
         </AnimatePresence>
       </button>
 
-      {/* Chat Window */}
+      {/* Assistant Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -228,104 +236,135 @@ export default function AIChatbot() {
                   <Sparkles className="text-primary" size={20} />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-sm">Nafij's Assistant</h3>
+                  <h3 className="font-semibold text-sm">
+                    Nafij&apos;s Assistant
+                  </h3>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">Online</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-500 motion-safe:animate-pulse" />
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">
+                      {VOICE_ASSISTANT_ENABLED && mode === "voice"
+                        ? "Voice AI"
+                        : "Text Chat"}
+                    </span>
                   </div>
                 </div>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                aria-label="Close AI Assistant"
-                className="text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-white/5 transition-colors"
-              >
-                <X size={18} />
-              </button>
-            </div>
 
-            {/* Message Area */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
-              {messages.length === 0 ? (
-                // Welcome Message & Quick Suggestions
-                <div className="space-y-6 my-auto pt-4">
-                  <div className="text-center space-y-2">
-                    <p className="text-sm font-medium text-foreground">
-                      Hello! I'm Nafij's Personal AI Assistant.
-                    </p>
-                    <p className="text-xs text-muted-foreground px-4">
-                      Feel free to ask me anything about his skills, experience, projects, or how to get in touch!
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-1 gap-2 px-2">
-                    {SUGGESTIONS.map((suggestion) => (
-                      <button
-                        key={suggestion.text}
-                        onClick={() => handleSendMessage(suggestion.text)}
-                        className="text-left text-xs p-3 rounded-xl border border-white/5 bg-white/5 hover:bg-primary/10 hover:border-primary/30 transition-all text-muted-foreground hover:text-foreground duration-200"
-                      >
-                        {suggestion.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                // Message List
-                messages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`flex ${
-                      message.role === "user" ? "justify-end" : "justify-start"
-                    }`}
+              <div className="flex items-center gap-1.5">
+                {VOICE_ASSISTANT_ENABLED && mode === "text" && (
+                  <button
+                    type="button"
+                    onClick={() => setMode("voice")}
+                    className="text-xs text-primary hover:underline px-2 py-1 inline-flex items-center gap-1"
                   >
-                    <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
-                        message.role === "user"
-                          ? "bg-primary text-primary-foreground rounded-tr-none"
-                          : "bg-secondary/60 text-foreground border border-white/5 rounded-tl-none"
-                      }`}
-                    >
-                      {renderMessageContent(message.content)}
-                    </div>
-                  </div>
-                ))
-              )}
-
-              {/* Typing Indicator */}
-              {isLoading && messages[messages.length - 1]?.role === "user" && (
-                <div className="flex justify-start">
-                  <div className="bg-secondary/60 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 flex gap-1 items-center">
-                    <span className="w-1.5 h-1.5 bg-muted-foreground/60 rounded-full animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-1.5 h-1.5 bg-muted-foreground/60 rounded-full animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-1.5 h-1.5 bg-muted-foreground/60 rounded-full animate-bounce" />
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
+                    <Mic size={13} />
+                    Voice
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close AI Assistant"
+                  className="text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-white/5 transition-colors"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
-            {/* Input Form */}
-            <form
-              onSubmit={handleSubmit}
-              className="p-3 border-t border-white/10 bg-background flex gap-2 items-center"
-            >
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask me something..."
-                disabled={isLoading}
-                className="flex-1 bg-secondary/50 border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-primary/50 transition-colors disabled:opacity-50"
+            {VOICE_ASSISTANT_ENABLED && mode === "voice" ? (
+              <VoiceAssistant
+                hasGreetedRef={hasGreetedRef}
+                onNavigateContact={() => setIsOpen(false)}
+                onSwitchToText={() => setMode("text")}
               />
-              <button
-                type="submit"
-                aria-label="Send message"
-                disabled={isLoading || !input.trim()}
-                className="bg-primary text-primary-foreground p-2 rounded-xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center glow-primary"
-              >
-                <Send size={18} />
-              </button>
-            </form>
+            ) : (
+              <>
+                <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
+                  {messages.length === 0 ? (
+                    <div className="space-y-6 my-auto pt-4">
+                      <div className="text-center space-y-2">
+                        <p className="text-sm font-medium text-foreground">
+                          Hello! I&apos;m Nafij&apos;s Personal AI Assistant.
+                        </p>
+                        <p className="text-xs text-muted-foreground px-4">
+                          Feel free to ask me anything about his skills,
+                          experience, projects, or how to get in touch!
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2 px-2">
+                        {SUGGESTIONS.map((suggestion) => (
+                          <button
+                            key={suggestion.text}
+                            onClick={() =>
+                              void handleSendMessage(suggestion.text)
+                            }
+                            className="text-left text-xs p-3 rounded-xl border border-white/5 bg-white/5 hover:bg-primary/10 hover:border-primary/30 transition-all text-muted-foreground hover:text-foreground duration-200"
+                          >
+                            {suggestion.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    messages.map((message) => (
+                      <div
+                        key={message.id}
+                        className={`flex ${
+                          message.role === "user"
+                            ? "justify-end"
+                            : "justify-start"
+                        }`}
+                      >
+                        <div
+                          className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
+                            message.role === "user"
+                              ? "bg-primary text-primary-foreground rounded-tr-none"
+                              : "bg-secondary/60 text-foreground border border-white/5 rounded-tl-none"
+                          }`}
+                        >
+                          {renderMessageContent(message.content)}
+                        </div>
+                      </div>
+                    ))
+                  )}
+
+                  {isLoading &&
+                    messages[messages.length - 1]?.role === "user" && (
+                      <div className="flex justify-start">
+                        <div className="bg-secondary/60 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 flex gap-1 items-center">
+                          <span className="w-1.5 h-1.5 bg-muted-foreground/60 rounded-full animate-bounce [animation-delay:-0.3s]" />
+                          <span className="w-1.5 h-1.5 bg-muted-foreground/60 rounded-full animate-bounce [animation-delay:-0.15s]" />
+                          <span className="w-1.5 h-1.5 bg-muted-foreground/60 rounded-full animate-bounce" />
+                        </div>
+                      </div>
+                    )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                <form
+                  onSubmit={handleSubmit}
+                  className="p-3 border-t border-white/10 bg-background flex gap-2 items-center"
+                >
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Ask me something..."
+                    disabled={isLoading}
+                    className="flex-1 bg-secondary/50 border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-primary/50 transition-colors disabled:opacity-50"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Send message"
+                    disabled={isLoading || !input.trim()}
+                    className="bg-primary text-primary-foreground p-2 rounded-xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center glow-primary"
+                  >
+                    <Send size={18} />
+                  </button>
+                </form>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

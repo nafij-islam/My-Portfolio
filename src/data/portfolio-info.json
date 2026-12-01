@@ -1,173 +1,599 @@
 {
-  "personal": {
-    "name": "Nafij Islam",
+  "about": {
+    "fullName": "Nafij Islam",
+    "nickname": "Nafij",
     "brand": "Nafij.",
     "title": "Full Stack Developer | Web Developer | Shopify & Bubble.io Expert",
-    "location": "Bangladesh",
-    "experience": "Working actively as a Full Stack Developer, Web Developer, and Shopify / Bubble.io Expert since 2024. Building modern web applications, scalable SaaS platforms, and high-converting e-commerce stores for international clients.",
-    "about": "I am Nafij Islam, a passionate Full Stack Developer and Web Developer from Bangladesh. I specialize in creating modern, fast, and scalable digital solutions using the latest web technologies. My expertise includes frontend development, backend development, Shopify development, Bubble.io applications, SaaS platforms, and custom web solutions. I help startups, entrepreneurs, and businesses transform ideas into powerful digital products through clean code, modern design, and performance-focused development.",
-    "stats": {
-      "projectsCompleted": "50+",
-      "happyClients": "40+",
-      "cupsOfCoffee": "1000+",
-      "dedication": "100%"
+    "shortIntro": "I am Nafij Islam, a passionate Full-Stack Web Developer from Bangladesh. I specialize in building modern, responsive, and user-friendly web applications, SaaS platforms, Shopify stores, and Bubble.io applications.",
+    "story": "I started my journey in web development with an interest in technology, programming, and creating digital solutions. I began by learning HTML, CSS, and JavaScript, then moved into React.js, Next.js, Shopify, and Bubble.io development. Through practical projects, client work, and continuous learning, I have developed my skills in frontend development, backend development, database management, and API integration. My goal is to become a highly skilled Senior Software Engineer.",
+    "aboutWebsiteSummary": "I am Nafij Islam, a passionate Full Stack Developer and Web Developer from Bangladesh. I specialize in creating modern, fast, and scalable digital solutions using the latest web technologies. My expertise includes frontend development, backend development, Shopify development, Bubble.io applications, SaaS platforms, and custom web solutions. I help startups, entrepreneurs, and businesses transform ideas into powerful digital products through clean code, modern design, and performance-focused development.",
+    "homeDistrict": "Kamalganj, Moulvibazar, Bangladesh (based on college info; to be confirmed)",
+    "currentCity": "Dhaka, Bangladesh",
+    "languages": [
+      { "language": "Bangla", "proficiency": "Native" },
+      { "language": "English", "proficiency": "Professional Working Proficiency" }
+    ],
+    "futureGoals": [
+      "Become a Senior Software Engineer",
+      "Build scalable software solutions",
+      "Develop SaaS products",
+      "Establish a successful technology business"
+    ],
+    "publicPortfolio": "https://www.nafij.com/",
+    "resumeUrl": "/NAFIJ-ISLAM-RESUME.pdf",
+    "otherWebsites": [
+      "https://www.nafij.xyz/",
+      "https://nafij.bro.bd/"
+    ]
+  },
+  "education": [
+    {
+      "institute": "Kamalganj Govt. College",
+      "program": "HSC – Business Studies",
+      "year": "2024",
+      "status": "Completed",
+      "result": "GPA 3.75"
+    },
+    {
+      "institute": "Tejgaon College",
+      "program": "Marketing",
+      "year": "To be confirmed",
+      "status": "To be confirmed (Running/Completed)"
+    },
+    {
+      "institute": "Habiganj Polytechnic Institute",
+      "program": "Computer Course",
+      "year": "2023 - 2024",
+      "status": "Completed",
+      "details": "Completed a computer course with practical training in basic computing and IT skills."
+    },
+    {
+      "institute": "NSDA",
+      "program": "Level 3 Certification",
+      "year": "2025",
+      "status": "Completed"
+    },
+    {
+      "institute": "Bright Skills",
+      "program": "Front-End Development Internship",
+      "duration": "3 Months",
+      "technologies": ["HTML", "CSS", "JavaScript", "React.js", "Next.js"],
+      "status": "Completed"
+    }
+  ],
+  "currentWork": {
+    "currentWorkAndStudy": [
+      "Working on web development and software development projects.",
+      "Building websites, SaaS applications, and business solutions.",
+      "Working with React.js, Next.js, Shopify, and Bubble.io.",
+      "Learning and improving backend development with Node.js, Express.js, and MongoDB.",
+      "Studying Marketing at Tejgaon College (current status to be confirmed)."
+    ],
+    "dailyWork": [
+      "Developing responsive websites and web applications.",
+      "Creating frontend interfaces using React.js and Next.js.",
+      "Building no-code applications and workflows using Bubble.io.",
+      "Customizing Shopify themes using Liquid, HTML, CSS, and JavaScript.",
+      "Working with APIs, databases, and authentication systems.",
+      "Debugging and improving application performance.",
+      "Learning new technologies and improving programming skills."
+    ]
+  },
+  "experience": [
+    {
+      "companyOrContext": "Softvence Agency",
+      "role": "Web Developer / Bubble.io Developer",
+      "team": "Team Bubbles",
+      "duration": "Approximately 4 months of Bubble team experience mentioned previously; exact employment dates to be confirmed.",
+      "highlights": [
+        "Developed Bubble.io web applications.",
+        "Created responsive pages and dashboards.",
+        "Designed database structures and relationships.",
+        "Developed workflows and business logic.",
+        "Integrated APIs and third-party services.",
+        "Implemented user management and application features.",
+        "Collaborated with team members on client projects."
+      ]
+    },
+    {
+      "companyOrContext": "Freelance and client-based projects",
+      "role": "Shopify Developer",
+      "duration": "2025 - Present (approximately 4 months previously mentioned; exact dates to be verified)",
+      "highlights": [
+        "Customized Shopify themes.",
+        "Developed custom sections using Liquid.",
+        "Worked with HTML, CSS, and JavaScript.",
+        "Improved storefront UI/UX.",
+        "Worked on responsive product and collection layouts.",
+        "Integrated apps and third-party services."
+      ]
+    },
+    {
+      "companyOrContext": "Individual clients and businesses (Freelance & Personal Projects)",
+      "role": "Web Developer / Full-Stack Developer",
+      "duration": "2024 - Present (ongoing project-based experience)",
+      "highlights": [
+        "Developed business websites and web applications.",
+        "Built dashboards and management systems.",
+        "Integrated APIs and databases.",
+        "Worked on frontend and backend functionality.",
+        "Created custom solutions based on client requirements."
+      ]
+    },
+    {
+      "companyOrContext": "Freelance & Personal Projects",
+      "role": "Backend Developer",
+      "duration": "2024 - Present",
+      "highlights": [
+        "Worked with backend technologies, REST APIs, databases, and full-stack application development."
+      ]
+    }
+  ],
+  "skills": {
+    "frontendDevelopment": [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Responsive Web Design",
+      "App Router",
+      "Server-Side Rendering (SSR)",
+      "Static Site Generation (SSG)"
+    ],
+    "backendDevelopment": [
+      "Node.js",
+      "Express.js",
+      "REST API Development",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Database Design",
+      "Authentication",
+      "Server-Side Development",
+      "API Integration"
+    ],
+    "shopifyDevelopment": [
+      "Shopify Theme Customization",
+      "Shopify Liquid",
+      "Custom Shopify Sections",
+      "HTML, CSS, JavaScript",
+      "Product and Collection Customization",
+      "Shopify App Integration",
+      "Storefront UI/UX",
+      "E-commerce Development"
+    ],
+    "bubbleDevelopment": [
+      "Bubble.io Application Development",
+      "SaaS Development",
+      "Database Architecture",
+      "Database Relationships",
+      "Complex Workflows",
+      "API Connector",
+      "User Authentication",
+      "Role-Based Access",
+      "Admin Dashboards",
+      "Business Automation",
+      "Payment Integration"
+    ],
+    "tools": [
+      "Visual Studio Code",
+      "Git",
+      "GitHub",
+      "Postman / API testing",
+      "Swagger",
+      "Figma",
+      "XAMPP",
+      "Firebase",
+      "MongoDB Tools",
+      "MySQL",
+      "Hostinger VPS",
+      "Virtualizor",
+      "Bunny Stream"
+    ],
+    "others": [
+      "API Integration",
+      "AI API Integration",
+      "OpenAI API",
+      "Stripe Integration",
+      "Problem Solving",
+      "Debugging",
+      "Database Management",
+      "UI/UX Implementation",
+      "Version Control",
+      "Client Communication",
+      "Project Management"
+    ],
+    "proficiencies": [
+      { "category": "Frontend Development", "name": "React.js & Next.js", "level": 95, "details": "App Router, SSR, SSG, State Management, API integration" },
+      { "category": "Frontend Development", "name": "JavaScript & TypeScript", "level": 90, "details": "Modern ES6+, Typed Codebases, Asynchronous Architecture" },
+      { "category": "Frontend Development", "name": "HTML5, CSS3 & Tailwind CSS", "level": 95, "details": "Responsive Design, Pixel-Perfect UI, Fluid Layouts, Web Semantics, Accessibility" },
+      { "category": "Backend Development", "name": "Node.js & Express", "level": 85, "details": "REST APIs, Server Integration, Middleware Architecture" },
+      { "category": "Backend Development", "name": "Database Architecture & Auth", "level": 85, "details": "PostgreSQL, Supabase, MongoDB, MySQL, Authentication Systems, JWT, OAuth" },
+      { "category": "Backend Development", "name": "API Integration & Webhooks", "level": 90, "details": "Third-Party APIs, Webhooks, JSON" },
+      { "category": "E-commerce", "name": "Shopify Development & Liquid", "level": 95, "details": "Custom Liquid Themes, Dawn Theme, Store Customization, App Integration, Store Speed, Conversion UX" },
+      { "category": "No-Code / SaaS", "name": "Bubble.io SaaS Development", "level": 95, "details": "Full-Stack No-Code Apps, Complex Workflows, Backend Workflows, Database Tuning, API Connectors, Stripe" },
+      { "category": "Programming & Tools", "name": "Git, GitHub & Tooling", "level": 90, "details": "Version Control, Branches, CI/CD, Automated Deployments, Debugging" }
+    ],
+    "learningContext": [
+      "Worked through Node.js and Express route issues.",
+      "Explored MongoDB and MySQL database setup.",
+      "Worked on email sending with Nodemailer and Gmail SMTP.",
+      "Explored video hosting for lessons or customer content."
+    ]
+  },
+  "projects": {
+    "totalCount": 16,
+    "items": [
+      {
+        "id": "move-store",
+        "title": "Move Store",
+        "subtitle": "Custom Shopify E-Commerce Store",
+        "category": "Shopify",
+        "role": "Shopify Developer",
+        "description": "Developed a high-performance custom Shopify e-commerce platform with bespoke Liquid sections, optimized UX, and conversion-focused checkout.",
+        "problem": "Move Store in the Netherlands required a high-converting, localized e-commerce storefront with instant product search and rapid checkout.",
+        "solution": "Engineered a custom Shopify store with bespoke Liquid components, streamlined cart drawers, and responsive Tailwind styling.",
+        "result": "Boosted mobile conversion rate and delivered an ultra-fast shopping experience.",
+        "tags": ["Shopify", "Liquid", "Theme Dev", "Tailwind CSS", "UX"],
+        "image": "/movestore.png",
+        "liveUrl": "https://www.movestore.nl/",
+        "status": "Live"
+      },
+      {
+        "id": "timeless-media-box",
+        "title": "Timeless Media Box",
+        "subtitle": "Luxury Shopify Brand Storefront",
+        "category": "Shopify",
+        "role": "Shopify Developer",
+        "description": "A custom-designed, premium Shopify store featuring elegant product showcases, smooth transitions, and custom Liquid integration.",
+        "problem": "Required a luxury product showcase featuring seamless animations, bespoke product bundles, and high-end brand appeal.",
+        "solution": "Developed a custom Shopify theme with interactive sliders, fluid micro-interactions, and tailored Liquid templates.",
+        "result": "Significantly elevated brand prestige and maximized average order value.",
+        "tags": ["Shopify", "Liquid", "Custom Sections", "Tailwind CSS", "UX"],
+        "image": "/timelapess.png",
+        "liveUrl": "https://timelessmediabox.com/",
+        "status": "Live"
+      },
+      {
+        "id": "the-ball-hall",
+        "title": "The Ball Hall",
+        "subtitle": "Full-Stack SaaS Web Application",
+        "category": "Bubble.io",
+        "role": "Bubble.io Developer",
+        "description": "A high-performance custom SaaS platform built on Bubble.io for sports facility scheduling, booking management, and interactive user dashboards.",
+        "problem": "Sports facility needed an end-to-end automated platform for court reservations, tournament scheduling, and player accounts.",
+        "solution": "Built a scalable SaaS web application on Bubble.io with interactive calendar workflows, payment gateways, and role-based dashboards.",
+        "result": "Automated 100% of facility scheduling and client management workflows without maintenance bottlenecks.",
+        "tags": ["Bubble.io", "No-Code", "SaaS Platform", "Web App", "UI/UX"],
+        "image": "/growshow.png",
+        "liveUrl": "https://theballhall.com/",
+        "status": "Live"
+      },
+      {
+        "id": "try-nurova",
+        "title": "Try Nurova",
+        "subtitle": "High-Ticket Shopify Storefront",
+        "category": "Shopify",
+        "role": "Shopify Developer",
+        "description": "A custom-designed, premium Shopify store built for Nurova, showcasing luxury branding, custom layouts, and custom Liquid theme development.",
+        "problem": "High-ticket lifestyle brand needed custom visual storytelling sections and fast mobile loading times.",
+        "solution": "Architected custom Shopify Liquid sections with conversion-optimized layouts and lazy-loaded assets.",
+        "result": "Reduced bounce rates (35% noted on Projects page) and increased add-to-cart conversions.",
+        "tags": ["Shopify", "Liquid", "Theme Dev", "Tailwind CSS", "UX"],
+        "image": "/trynurova.png",
+        "liveUrl": "https://trynurova.com/",
+        "status": "Live"
+      },
+      {
+        "id": "catch-em-claw-arcade",
+        "title": "Catch 'Em Claw Arcade",
+        "subtitle": "Interactive E-Commerce & Inquiry Platform",
+        "category": "Shopify",
+        "role": "Shopify Developer",
+        "description": "A custom-designed, premium Shopify store for claw arcade machines featuring custom catalog navigation, collection grids, and responsive layouts.",
+        "problem": "Specialized arcade machine seller required an intuitive catalog with inquiry workflows and custom specification grids.",
+        "solution": "Custom Shopify theme design with responsive machine specs, interactive gallery widgets, and lead generation forms.",
+        "result": "Streamlined B2B and B2C sales inquiries with structured technical specs.",
+        "tags": ["Shopify", "Liquid", "Theme Dev", "Custom UI", "UX"],
+        "image": "/healthcare.png",
+        "liveUrl": "https://catchemclawarcade.com/",
+        "status": "Live"
+      },
+      {
+        "id": "onemat",
+        "title": "OneMat",
+        "subtitle": "D2C Shopify E-Commerce Experience",
+        "category": "Shopify",
+        "role": "Shopify Developer",
+        "description": "A custom-designed, premium Shopify store selling high-quality prayer mats with tailored collection layouts, smooth animations, and custom Liquid development.",
+        "problem": "Premium prayer mat brand needed a tailored direct-to-consumer store with custom bundle selections and smooth purchase flows.",
+        "solution": "Designed custom Shopify Liquid templates with interactive bundle builders, smooth animations, and optimized checkout.",
+        "result": "Achieved notable increases in average session duration and customer conversions.",
+        "tags": ["Shopify", "Liquid", "Theme Dev", "CSS Animations", "UI/UX"],
+        "image": "/onemat.jpg",
+        "liveUrl": "https://onemat.world/",
+        "status": "Live"
+      },
+      {
+        "id": "modern-ecommerce-web-app",
+        "title": "Modern E-Commerce Web App",
+        "subtitle": "Full-Stack React & Tailwind Store",
+        "category": "Full Stack",
+        "role": "Full-Stack Developer",
+        "description": "A modern full-stack web application with custom design, seamless checkout experience, and advanced filtering options.",
+        "problem": "Needed a modern web application frontend with responsive layout and instant state management.",
+        "solution": "Developed with React, Tailwind CSS, and TanStack Query for dynamic product filtering and checkout flows.",
+        "result": "Ultra-fast response time and modern responsive UX.",
+        "tags": ["React", "TypeScript", "Tailwind CSS", "TanStack"],
+        "image": "/Ecommerce.png"
+      },
+      {
+        "id": "analytics-saas-dashboard",
+        "title": "Analytics SaaS Dashboard",
+        "subtitle": "Full-Stack Metrics & Data Platform",
+        "category": "Full Stack",
+        "role": "Full-Stack Developer",
+        "description": "A comprehensive analytics dashboard with real-time data visualization, authentication, and user management.",
+        "problem": "Businesses required real-time metrics tracking and team collaboration dashboard.",
+        "solution": "Engineered full-stack analytics platform with React, TypeScript, secure authentication, and data visualization.",
+        "result": "Fast, responsive real-time data monitoring and streamlined workflow management.",
+        "tags": ["React", "TypeScript", "Node.js", "Chart.js"],
+        "image": "/quater.png"
+      },
+      {
+        "id": "creative-portfolio-platform",
+        "title": "Creative Portfolio Platform",
+        "subtitle": "Interactive Web Experience",
+        "category": "Full Stack",
+        "role": "Full-Stack Developer",
+        "description": "A creative digital portfolio platform featuring bespoke animations and responsive gallery layouts.",
+        "problem": "Creative agency needed high-impact visual storytelling and fluid web animations.",
+        "solution": "Built with Next.js, Framer Motion, and GSAP for cinematic transitions and smooth scrolling.",
+        "result": "Award-winning visual aesthetics and zero lag on mobile devices.",
+        "tags": ["Next.js", "Framer Motion", "GSAP", "Tailwind"],
+        "image": "/fins.png"
+      },
+      {
+        "id": "trustserve",
+        "title": "TrustServe",
+        "category": "Bubble.io",
+        "role": "Bubble.io Developer",
+        "description": "A service-provider and business-requester platform with provider profiles, service selection, business requests, dashboards, and notifications.",
+        "problem": "Helps organize service-provider information, business requests, and service-related workflows in one platform.",
+        "tags": ["Bubble.io", "Database Workflows", "API Integration"],
+        "status": "Project work discussed; final status to be confirmed"
+      },
+      {
+        "id": "guidemenow",
+        "title": "GuideMeNow",
+        "category": "Web Application / Bubble.io (to be confirmed)",
+        "role": "Web Application Developer",
+        "description": "A travel platform for exploring travel packages, categories, and tour guides.",
+        "problem": "Organizes travel packages and guide discovery in one platform.",
+        "tags": ["Bubble.io (to be confirmed)", "Responsive UI", "Workflows"],
+        "liveUrl": "https://guidemenow.app/",
+        "status": "Final completion status to be confirmed"
+      },
+      {
+        "id": "dms-services-limited",
+        "title": "DMS Services Limited",
+        "category": "Bubble.io",
+        "role": "Bubble.io Developer",
+        "description": "A business management application with vehicle and contribution-related features.",
+        "problem": "Provides a structured interface for managing business-related information and operations.",
+        "tags": ["Bubble.io", "Workflows", "Responsive UI"],
+        "liveUrl": "https://dmsserviceslimited.bubbleapps.io/",
+        "status": "Project work completed on selected features; overall status to be confirmed"
+      },
+      {
+        "id": "saas-professional-marketplace",
+        "title": "SaaS Professional Marketplace",
+        "category": "Bubble.io",
+        "role": "Bubble.io Developer",
+        "description": "A marketplace platform with search, subscriptions, credits, and contact-unlock functionality.",
+        "problem": "Helps users discover marketplace opportunities and access additional features through subscription and credit systems.",
+        "tags": ["Bubble.io", "Stripe", "OpenAI API"],
+        "status": "Project work discussed; final status to be confirmed"
+      },
+      {
+        "id": "business-management-saas",
+        "title": "Business Management SaaS",
+        "category": "SaaS / Web Application",
+        "role": "Web Application Developer",
+        "description": "A SaaS application for managing business operations, users, dashboards, and workflows.",
+        "problem": "Organizes business operations and user management in one system.",
+        "tags": ["Bubble.io / Web Technologies (to be confirmed)", "APIs", "Database"],
+        "status": "Project concept and development experience discussed"
+      },
+      {
+        "id": "ipcn-connect",
+        "title": "IPCN Connect",
+        "category": "Web Application / UI",
+        "role": "Web Application Developer / UI Implementation",
+        "description": "A platform with regional practice management and quality-summary functionality.",
+        "problem": "Helps organize regional practice information and quality-related reporting.",
+        "tags": ["UI Implementation", "Exact stack to be confirmed"],
+        "designReferenceUrl": "https://guide-signal-24489197.figma.site/",
+        "status": "Selected design and functionality work discussed"
+      },
+      {
+        "id": "borrowbox",
+        "title": "BorrowBox",
+        "category": "Laravel / PHP",
+        "role": "Developer / GitHub Collaborator",
+        "description": "A Laravel-based application project.",
+        "tags": ["Laravel", "PHP", "Git", "GitHub"],
+        "status": "Development and GitHub collaboration discussed"
+      }
+    ],
+    "shopifySummary": {
+      "title": "Shopify E-commerce Projects",
+      "role": "Shopify Developer",
+      "description": "E-commerce stores for displaying and selling products online, helping businesses establish and customize their online stores.",
+      "technologies": ["Shopify", "Liquid", "HTML", "CSS", "JavaScript"]
     }
   },
-  "skills": [
-    { "category": "Frontend Development", "name": "React.js & Next.js", "level": 95, "details": "App Router, SSR, SSG, State Management, API integration" },
-    { "category": "Frontend Development", "name": "JavaScript & TypeScript", "level": 90, "details": "Modern ES6+, Typed Codebases, Asynchronous Architecture" },
-    { "category": "Frontend Development", "name": "HTML5, CSS3 & Tailwind CSS", "level": 95, "details": "Responsive Design, Pixel-Perfect UI, Fluid Layouts" },
-    { "category": "Backend Development", "name": "Node.js & Express", "level": 85, "details": "REST APIs, Server Integration, Middleware Architecture" },
-    { "category": "Backend Development", "name": "Database Architecture & Auth", "level": 85, "details": "PostgreSQL, Supabase, MongoDB, Authentication Systems" },
-    { "category": "E-commerce", "name": "Shopify Development & Liquid", "level": 95, "details": "Custom Liquid Themes, App Integration, Store Speed, Conversion UX" },
-    { "category": "No-Code / SaaS", "name": "Bubble.io SaaS Development", "level": 95, "details": "Full-Stack No-Code Apps, Complex Workflows, Database Tuning, API Connectors" },
-    { "category": "Programming & Tools", "name": "Git & GitHub Workflow", "level": 90, "details": "Version Control, CI/CD, Deployment, Agile Problem Solving" }
-  ],
-  "services": [
-    {
-      "id": 1,
-      "title": "Full Stack Web Development",
-      "description": "I build complete web applications with modern frontend interfaces, powerful backend systems, secure databases, and scalable architecture.",
-      "features": ["React & Next.js", "Node.js & Express", "Database Architecture", "RESTful & GraphQL APIs"]
-    },
-    {
-      "id": 2,
-      "title": "Frontend Development",
-      "description": "I create responsive, fast, and interactive user interfaces using React, Next.js, JavaScript, and modern frontend technologies.",
-      "features": ["React.js & Next.js", "TypeScript", "Tailwind CSS", "Performance & Core Web Vitals"]
-    },
-    {
-      "id": 3,
-      "title": "Backend Development",
-      "description": "I develop secure APIs, databases, authentication systems, and backend solutions for modern applications.",
-      "features": ["RESTful APIs", "Database Management", "Authentication & Security", "Server Integration"]
-    },
-    {
-      "id": 4,
-      "title": "Shopify Development",
-      "description": "I help businesses build professional Shopify stores with custom themes, integrations, optimization, and e-commerce solutions.",
-      "features": ["Custom Liquid Themes", "App Integration", "Store Speed Optimization", "Conversion UX Design"]
-    },
-    {
-      "id": 5,
-      "title": "Bubble.io Development",
-      "description": "I create scalable no-code applications, SaaS platforms, dashboards, and business automation systems using Bubble.io.",
-      "features": ["SaaS Platforms", "Complex Workflows", "Custom Database Design", "API Connectors"]
-    },
-    {
-      "id": 6,
-      "title": "Custom Software Development",
-      "description": "I transform business ideas into custom software solutions designed for performance and growth.",
-      "features": ["SaaS Web Applications", "Digital Products", "Automation Systems", "Custom Web Solutions"]
+  "services": {
+    "items": [
+      {
+        "id": 1,
+        "title": "Full-Stack Web Development",
+        "description": "Complete web applications with modern frontend interfaces, powerful backend systems, secure databases, and scalable architecture.",
+        "whatClientGets": [
+          "Complete web application development",
+          "Frontend and backend functionality",
+          "Database integration",
+          "Authentication systems",
+          "API integrations",
+          "Responsive design"
+        ],
+        "features": ["React & Next.js", "Node.js & Express", "Database Architecture", "RESTful & GraphQL APIs", "Scalable Systems"]
+      },
+      {
+        "id": 2,
+        "title": "Frontend Development",
+        "description": "Responsive, fast, and interactive user interfaces using React, Next.js, JavaScript, and modern frontend technologies.",
+        "whatClientGets": [
+          "Modern and responsive user interfaces",
+          "React.js and Next.js development",
+          "Interactive components",
+          "Tailwind CSS styling",
+          "Performance-focused implementation"
+        ],
+        "features": ["React.js & Next.js", "TypeScript", "Tailwind CSS", "Performance & Core Web Vitals"]
+      },
+      {
+        "id": 3,
+        "title": "Backend Development",
+        "description": "Secure APIs, databases, authentication systems, and backend solutions for modern applications.",
+        "whatClientGets": [
+          "Backend API development",
+          "Database integration",
+          "Authentication functionality",
+          "Server-side business logic",
+          "Third-party API integration"
+        ],
+        "features": ["RESTful & GraphQL APIs", "Database Management", "Authentication & Security", "Server Integration"]
+      },
+      {
+        "id": 4,
+        "title": "Shopify Development",
+        "description": "Professional Shopify stores with custom themes, Liquid sections, integrations, optimization, and e-commerce solutions.",
+        "whatClientGets": [
+          "Shopify store customization",
+          "Custom Liquid sections",
+          "Responsive storefront",
+          "Product and collection page customization",
+          "App integrations",
+          "UI/UX improvements"
+        ],
+        "features": ["Custom Liquid Themes", "App Integration", "Store Speed Optimization", "Conversion UX Design"]
+      },
+      {
+        "id": 5,
+        "title": "Bubble.io Development",
+        "description": "Scalable no-code applications, SaaS platforms, dashboards, and business automation systems using Bubble.io.",
+        "whatClientGets": [
+          "Custom Bubble.io applications",
+          "SaaS platform development",
+          "Database architecture",
+          "Complex workflows",
+          "User authentication",
+          "Admin dashboards",
+          "API integrations"
+        ],
+        "features": ["SaaS Platforms", "Complex Workflows", "Custom Database Design", "API Connectors"]
+      },
+      {
+        "id": 6,
+        "title": "Custom Software Development",
+        "description": "Transforming business ideas into custom software solutions designed for performance and growth.",
+        "whatClientGets": [
+          "Custom business applications",
+          "Management dashboards",
+          "Business automation",
+          "Custom database solutions",
+          "Application integrations"
+        ],
+        "features": ["SaaS Web Applications", "Digital Products", "Automation Systems", "Custom Web Solutions"]
+      }
+    ],
+    "whyChooseMe": [
+      {
+        "title": "Modern Technology",
+        "description": "Utilizing industry-standard modern frameworks like React, Next.js, Shopify Liquid, and Bubble.io to build future-proof products."
+      },
+      {
+        "title": "Clean & Scalable Code",
+        "description": "Writing maintainable, modular, and performant code following software engineering best practices."
+      },
+      {
+        "title": "Business-Focused Development",
+        "description": "Aligning technical architecture directly with your business goals to drive user engagement, conversion, and revenue."
+      },
+      {
+        "title": "Responsive Design",
+        "description": "Ensuring pixel-perfect, fluid user experiences seamlessly across all screen sizes and mobile devices."
+      },
+      {
+        "title": "Fast Performance",
+        "description": "Optimizing Core Web Vitals, asset compression, and code splitting for blazing-fast loading speeds."
+      },
+      {
+        "title": "Reliable Communication",
+        "description": "Proactive updates, clear milestones, transparent feedback, and strictly on-time international project delivery."
+      }
+    ],
+    "usualTimeline": "Depends on project requirements and complexity.",
+    "pricing": "Custom quotation based on project scope. No fixed public pricing confirmed."
+  },
+  "hiring": {
+    "availability": "Freelance and remote project inquiries are welcome. Current availability should be confirmed directly.",
+    "howProjectStarts": [
+      "Client shares project requirements.",
+      "Discuss features, functionality, and expectations.",
+      "Review the design or create a development plan.",
+      "Finalize project scope, timeline, and budget.",
+      "Start development after agreement.",
+      "Share progress updates and collect feedback.",
+      "Complete testing and deliver the project."
+    ],
+    "paymentMethod": "To be confirmed with Nafij for each project.",
+    "revisionAndSupportPolicy": "To be agreed before starting each project. Revisions and post-delivery support depend on the project agreement.",
+    "designAndCommunicationPreferences": {
+      "design": [
+        "Professional and modern visual design",
+        "Clean UI/UX",
+        "Consistent color systems",
+        "Responsive layouts",
+        "Corporate branding where appropriate",
+        "Realistic product imagery rather than overly artificial visuals"
+      ],
+      "logoPreferencesMentioned": [
+        "Transparent PNG logos when requested",
+        "White and gold/yellow brand combinations for selected projects",
+        "White text when the brand reference calls for it"
+      ],
+      "clientCommunication": {
+        "language": "Simple, clear English",
+        "preferredStructure": [
+          "Greeting",
+          "Short progress update",
+          "Bullet list of completed work",
+          "Preview or recording link when available",
+          "Request for review and feedback",
+          "Professional closing"
+        ],
+        "signature": "Best regards, Nafij Islam"
+      }
     }
-  ],
-  "whyChooseMe": [
-    {
-      "title": "Modern Technology",
-      "description": "Utilizing industry-standard modern frameworks like React, Next.js, Shopify Liquid, and Bubble.io to build future-proof products."
-    },
-    {
-      "title": "Clean & Scalable Code",
-      "description": "Writing maintainable, modular, and performant code following software engineering best practices."
-    },
-    {
-      "title": "Business-Focused Development",
-      "description": "Aligning technical architecture directly with your business goals to drive user engagement, conversion, and revenue."
-    },
-    {
-      "title": "Responsive Design",
-      "description": "Ensuring pixel-perfect, fluid user experiences seamlessly across all screen sizes and mobile devices."
-    },
-    {
-      "title": "Fast Performance",
-      "description": "Optimizing Core Web Vitals, asset compression, and code splitting for blazing-fast loading speeds."
-    },
-    {
-      "title": "Reliable Communication",
-      "description": "Proactive updates, clear milestones, transparent feedback, and strictly on-time international project delivery."
-    }
-  ],
-  "projects": [
-    {
-      "id": 12,
-      "title": "Move Store",
-      "problem": "Move Store in the Netherlands required a high-converting, localized e-commerce storefront with instant product search and rapid checkout.",
-      "solution": "Engineered a custom Shopify store with bespoke Liquid components, streamlined cart drawers, and responsive Tailwind styling.",
-      "result": "Boosted mobile conversion rate and delivered an ultra-fast shopping experience.",
-      "description": "Developed a high-performance custom Shopify e-commerce platform with bespoke Liquid sections, optimized UX, and conversion-focused checkout.",
-      "tags": ["Shopify", "Liquid", "Theme Dev", "Tailwind CSS", "UX"],
-      "image": "/movestore.png",
-      "liveUrl": "https://www.movestore.nl/",
-      "githubUrl": "#",
-      "category": "Shopify"
-    },
-    {
-      "id": 11,
-      "title": "Timeless Media Box",
-      "problem": "Required a luxury product showcase featuring seamless animations, bespoke product bundles, and high-end brand appeal.",
-      "solution": "Developed a custom Shopify theme with interactive sliders, fluid micro-interactions, and tailored Liquid templates.",
-      "result": "Significantly elevated brand prestige and maximized average order value.",
-      "description": "A custom-designed, premium Shopify store featuring elegant product showcases, smooth transitions, and custom Liquid integration.",
-      "tags": ["Shopify", "Liquid", "Custom Sections", "Tailwind CSS", "UX"],
-      "image": "/timelapess.png",
-      "liveUrl": "https://timelessmediabox.com/",
-      "githubUrl": "#",
-      "category": "Shopify"
-    },
-    {
-      "id": 10,
-      "title": "The Ball Hall",
-      "problem": "Sports facility needed an end-to-end automated platform for court reservations, tournament scheduling, and player accounts.",
-      "solution": "Built a scalable SaaS web application on Bubble.io with interactive calendar workflows, payment gateways, and role-based dashboards.",
-      "result": "Automated 100% of facility scheduling and client management workflows without maintenance bottlenecks.",
-      "description": "A high-performance custom SaaS platform built on Bubble.io for sports facility scheduling, booking management, and interactive user dashboards.",
-      "tags": ["Bubble.io", "No-Code", "SaaS Platform", "Web App", "UI/UX"],
-      "image": "/growshow.png",
-      "liveUrl": "https://theballhall.com/",
-      "githubUrl": "#",
-      "category": "Bubble.io"
-    },
-    {
-      "id": 9,
-      "title": "Try Nurova",
-      "problem": "High-ticket lifestyle brand needed custom visual storytelling sections and fast mobile loading times.",
-      "solution": "Architected custom Shopify Liquid sections with conversion-optimized layouts and lazy-loaded assets.",
-      "result": "Reduced bounce rates by 35% and increased add-to-cart conversions.",
-      "description": "A custom-designed, premium Shopify store built for Nurova, showcasing luxury branding, custom layouts, and custom Liquid theme development.",
-      "tags": ["Shopify", "Liquid", "Theme Dev", "Tailwind CSS", "UX"],
-      "image": "/trynurova.png",
-      "liveUrl": "https://trynurova.com/",
-      "githubUrl": "#",
-      "category": "Shopify"
-    },
-    {
-      "id": 8,
-      "title": "Catch 'Em Claw Arcade",
-      "problem": "Specialized arcade machine seller required an intuitive catalog with inquiry workflows and custom specification grids.",
-      "solution": "Custom Shopify theme design with responsive machine specs, interactive gallery widgets, and lead generation forms.",
-      "result": "Streamlined B2B and B2C sales inquiries with structured technical specs.",
-      "description": "A custom-designed, premium Shopify store for claw arcade machines featuring custom catalog navigation, collection grids, and responsive layouts.",
-      "tags": ["Shopify", "Liquid", "Theme Dev", "Custom UI", "UX"],
-      "image": "/healthcare.png",
-      "liveUrl": "https://catchemclawarcade.com/",
-      "githubUrl": "#",
-      "category": "Shopify"
-    },
-    {
-      "id": 7,
-      "title": "OneMat",
-      "problem": "Premium prayer mat brand needed a tailored direct-to-consumer store with custom bundle selections and smooth purchase flows.",
-      "solution": "Designed custom Shopify Liquid templates with interactive bundle builders, smooth animations, and optimized checkout.",
-      "result": "Achieved notable increases in average session duration and customer conversions.",
-      "description": "A custom-designed, premium Shopify store selling high-quality prayer mats with tailored collection layouts, smooth animations, and custom Liquid development.",
-      "tags": ["Shopify", "Liquid", "Theme Dev", "CSS Animations", "UI/UX"],
-      "image": "/onemat.jpg",
-      "liveUrl": "https://onemat.world/",
-      "githubUrl": "#",
-      "category": "Shopify"
-    }
-  ],
+  },
   "contact": {
+    "publicPortfolio": "https://www.nafij.com/",
+    "contactPage": "/contact",
     "email": "sahariannafis70@gmail.com",
     "phone": "+8801633003462",
     "whatsapp": "https://wa.me/8801633003462",
@@ -178,6 +604,94 @@
       "twitter": "https://x.com/nafij_islam1",
       "facebook": "https://www.facebook.com/nafijislam99",
       "youtube": "https://www.youtube.com/@LearnwithNafij"
+    }
+  },
+  "achievements": {
+    "certificatesAndMilestones": [
+      "NSDA Level 3 Certification – 2025.",
+      "Front-End Development Internship – Bright Skills (3 Months).",
+      "HSC – 2024, GPA 3.75 (Kamalganj Govt. College, Business Studies)."
+    ],
+    "portfolioDisplayedStats": {
+      "projectsCompleted": "50+",
+      "happyClients": "40+",
+      "cupsOfCoffee": "1000+",
+      "dedication": "100%",
+      "note": "Portfolio statistics displayed on the website; should be verified before being used as formal achievement claims."
+    }
+  },
+  "faq": [
+    {
+      "question": "Who is Nafij Islam?",
+      "answer": "Nafij Islam is a Full-Stack Web Developer from Bangladesh who works with React.js, Next.js, Shopify, and Bubble.io."
+    },
+    {
+      "question": "What services does Nafij provide?",
+      "answer": "Nafij provides web development, frontend development, backend development, Shopify customization, Bubble.io development, and custom software development."
+    },
+    {
+      "question": "Can Nafij build a complete web application?",
+      "answer": "Yes. Nafij works on frontend interfaces, backend functionality, databases, authentication, and API integrations."
+    },
+    {
+      "question": "Does Nafij work with Shopify?",
+      "answer": "Yes. Nafij works with Shopify theme customization, Liquid, custom sections, storefront development, and app integrations."
+    },
+    {
+      "question": "Does Nafij develop Bubble.io applications?",
+      "answer": "Yes. Nafij has experience building Bubble.io applications, SaaS platforms, workflows, dashboards, and database structures."
+    },
+    {
+      "question": "Can Nafij integrate APIs?",
+      "answer": "Yes. Nafij works with REST APIs and third-party integrations, including payment and AI API integrations."
+    },
+    {
+      "question": "Does Nafij build AI-powered applications?",
+      "answer": "Nafij has experience with OpenAI API integration and is interested in developing AI-powered web applications."
+    },
+    {
+      "question": "Does Nafij accept freelance projects?",
+      "answer": "Nafij is interested in freelance and remote development projects. Contact him to discuss current availability."
+    },
+    {
+      "question": "How much does Nafij charge?",
+      "answer": "Pricing depends on the project requirements, features, complexity, and estimated development time. Contact Nafij for a custom quotation."
+    },
+    {
+      "question": "How can I start a project with Nafij?",
+      "answer": "Share your project requirements through his portfolio contact channels. He can discuss the scope, technology, timeline, and budget."
+    },
+    {
+      "question": "Does Nafij provide website maintenance?",
+      "answer": "Maintenance and support arrangements can be discussed based on the project requirements."
+    }
+  ],
+  "optionalPersonal": {
+    "summary": "Nafij enjoys learning, building, and exploring new technologies. He loves programming, solving problems, and turning ideas into real digital products. Outside development, he enjoys watching cricket and football. He believes continuous learning, consistency, and practical experience are important for becoming a better developer. His long-term goal is to become a Senior Software Engineer and build innovative software products that solve real-world problems.",
+    "hobbiesAndInterests": [
+      "Cricket",
+      "Football",
+      "Coding",
+      "Programming",
+      "Technology",
+      "Learning New Skills",
+      "Building Digital Products"
+    ],
+    "personalInterestsAndGoals": [
+      "Improving full-stack development skills",
+      "Learning backend development",
+      "Building SaaS products",
+      "AI-integrated applications",
+      "E-commerce and online business",
+      "Entrepreneurship",
+      "Personal branding",
+      "Modern website design and user experience"
+    ],
+    "knownPreferences": {
+      "writing": "Prefers simple, understandable English for client communication.",
+      "design": "Usually asks for professional, modern, clean, and brand-matched designs.",
+      "development": "Interested in practical, scalable web applications and business workflows.",
+      "language": "Often communicates in Bangla/Banglish and also uses English for professional work."
     }
   }
 }

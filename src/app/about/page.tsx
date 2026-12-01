@@ -14,7 +14,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ProfileImage } from "@/components/shared/ProfileImage";
+import { SplitHero } from "@/components/shared/SplitHero";
 import Link from "next/link";
 
 const stats = [
@@ -94,64 +94,41 @@ export default function About() {
 
       <main className="pt-24 md:pt-32">
         {/* Hero Section */}
-        <section className="section-padding">
-          <div className="container mx-auto px-6">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-              >
-                <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
-                  About Me
-                </span>
+        <SplitHero>
+          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+            About Me
+          </span>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                  Building Modern
-                  <br />
-                  <span className="text-gradient">Web Experiences</span>
-                </h1>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            Building Modern
+            <br />
+            <span className="text-gradient">Web Experiences</span>
+          </h1>
 
-                <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-                  I am Nafij Islam, a passionate Full Stack Developer and Web Developer from Bangladesh. I specialize in creating modern, fast, and scalable digital solutions using the latest web technologies.
-                </p>
+          <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
+            I am Nafij Islam, a passionate Full Stack Developer and Web Developer from Bangladesh. I specialize in creating modern, fast, and scalable digital solutions using the latest web technologies.
+          </p>
 
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  My expertise includes frontend development, backend development, Shopify development, Bubble.io applications, SaaS platforms, and custom web solutions.
-                </p>
+          <p className="text-muted-foreground mb-6 leading-relaxed">
+            My expertise includes frontend development, backend development, Shopify development, Bubble.io applications, SaaS platforms, and custom web solutions.
+          </p>
 
-                <p className="text-muted-foreground mb-8 leading-relaxed">
-                  I help startups, entrepreneurs, and businesses transform ideas into powerful digital products through clean code, modern design, and performance-focused development.
-                </p>
+          <p className="text-muted-foreground mb-8 leading-relaxed">
+            I help startups, entrepreneurs, and businesses transform ideas into powerful digital products through clean code, modern design, and performance-focused development.
+          </p>
 
-                <div className="flex flex-wrap gap-4">
-                  <Button size="lg" className="glow-primary" asChild>
-                    <Link href="/contact">Get In Touch</Link>
-                  </Button>
+          <div className="flex flex-wrap gap-4">
+            <Button size="lg" className="glow-primary" asChild>
+              <Link href="/contact">Get In Touch</Link>
+            </Button>
 
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="/NAFIJ-ISLAM-RESUME.pdf" download="NAFIJ-ISLAM-RESUME.pdf">
-                      Download CV
-                    </a>
-                  </Button>
-                </div>
-              </motion.div>
-
-              {/* Image Section */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                <ProfileImage
-                  priority
-                  sizes="(max-width: 767px) 90vw, (max-width: 1023px) 80vw, 45vw"
-                  className="max-w-[340px] sm:max-w-[420px] lg:max-w-full"
-                />
-              </motion.div>
-            </div>
+            <Button size="lg" variant="outline" asChild>
+              <a href="/NAFIJ-ISLAM-RESUME.pdf" download="NAFIJ-ISLAM-RESUME.pdf">
+                Download CV
+              </a>
+            </Button>
           </div>
-        </section>
+        </SplitHero>
 
         {/* Stats Section */}
         <section className="py-16 bg-card/30">

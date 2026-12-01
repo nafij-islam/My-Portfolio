@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/home/HeroSection";
+import { WhatIDoSection } from "@/components/home/WhatIDoSection";
 import { SkillsSection } from "@/components/home/SkillsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { WhyChooseMeSection } from "@/components/home/WhyChooseMeSection";
@@ -11,8 +12,9 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Header />
-      <main>
+      <main className="pt-24 md:pt-32">
         <HeroSection />
+        <WhatIDoSection />
         <SkillsSection />
         <ProjectsSection />
         <ServicesSection />
