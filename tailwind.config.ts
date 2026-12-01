@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -14,10 +15,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Times New Roman"', "Times", "Georgia", "serif"],
-        body: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        times: ['"Times New Roman"', "Times", "Georgia", "serif"],
-        inter: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -110,5 +108,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

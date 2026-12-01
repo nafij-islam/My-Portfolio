@@ -11,8 +11,16 @@ export async function POST(req: Request) {
     const { messages } = await req.json();
 
     // Query dynamic data from Supabase
-    let dbProjects: any[] = [];
-    let dbSettings: Record<string, string> = {};
+    interface DbProject {
+      title: string;
+      description: string;
+      tags?: string[];
+      live_url?: string;
+      github_url?: string;
+    }
+
+    let dbProjects: DbProject[] = [];
+    const dbSettings: Record<string, string> = {};
 
     try {
       const { data: projects, error: projectsError } = await supabase

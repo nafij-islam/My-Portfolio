@@ -86,7 +86,7 @@ export const ServicesSection = () => {
           <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
             What I Do
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             Services I Offer
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -111,7 +111,7 @@ export const ServicesSection = () => {
                 <div className="w-14 h-14 rounded-2xl bg-gradient-primary flex items-center justify-center mb-6 shadow-lg">
                   <service.icon className="text-primary-foreground" size={28} />
                 </div>
-                <h3 className="text-xl font-display font-bold mb-3 group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-muted-foreground text-sm mb-6 leading-relaxed">

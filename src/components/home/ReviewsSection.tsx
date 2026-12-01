@@ -62,7 +62,7 @@ export const ReviewsSection = () => {
           <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
             Client Testimonials
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             What Clients Say
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -105,7 +105,7 @@ export const ReviewsSection = () => {
                   className="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20"
                 />
                 <div>
-                  <p className="font-display font-semibold text-sm">{review.name}</p>
+                  <p className="font-semibold text-sm">{review.name}</p>
                   <p className="text-xs text-muted-foreground">{review.role}</p>
                 </div>
               </div>

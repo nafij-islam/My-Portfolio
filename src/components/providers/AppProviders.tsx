@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "@studio-freight/lenis";
@@ -24,6 +25,10 @@ export default function AppProviders({ children }: { children: React.ReactNode }
 
   // Smooth Scroll
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -48,6 +53,12 @@ export default function AppProviders({ children }: { children: React.ReactNode }
   useEffect(() => {
     if (loading) return;
 
+    window.scrollTo(0, 0);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         pageRef.current,
@@ -56,27 +67,27 @@ export default function AppProviders({ children }: { children: React.ReactNode }
       );
     }, pageRef);
 
-    window.scrollTo(0, 0);
-
     return () => ctx.revert();
   }, [pathname, loading]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        
-        {loading && <Loader onFinish={() => setLoading(false)} />}
-        
-        {!loading && (
-          <div ref={pageRef}>
-            {children}
-            <WhatsAppFloat />
-            <AIChatbot />
-          </div>
-        )}
-      </TooltipProvider>
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+
+          {loading && <Loader onFinish={() => setLoading(false)} />}
+
+          {!loading && (
+            <div ref={pageRef}>
+              {children}
+              <WhatsAppFloat />
+              <AIChatbot />
+            </div>
+          )}
+        </TooltipProvider>
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }

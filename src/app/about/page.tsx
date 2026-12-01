@@ -14,6 +14,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ProfileImage } from "@/components/shared/ProfileImage";
 import Link from "next/link";
 
 const stats = [
@@ -105,7 +106,7 @@ export default function About() {
                   About Me
                 </span>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                   Building Modern
                   <br />
                   <span className="text-gradient">Web Experiences</span>
@@ -141,32 +142,12 @@ export default function About() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="relative"
               >
-                <div className="aspect-square rounded-3xl overflow-hidden glass p-4">
-                  <img
-                    src="/Nafij-Islam.png"
-                    alt="Nafij Islam - Full-Stack Developer, Shopify & Bubble.io Expert"
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
-                </div>
-
-                {/* Floating badges */}
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 p-4 glass rounded-2xl"
-                >
-                  <Code2 className="text-primary" size={32} />
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                  className="absolute -bottom-4 -left-4 p-4 glass rounded-2xl"
-                >
-                  <ShoppingBag className="text-primary" size={32} />
-                </motion.div>
+                <ProfileImage
+                  priority
+                  sizes="(max-width: 767px) 90vw, (max-width: 1023px) 80vw, 45vw"
+                  className="max-w-[340px] sm:max-w-[420px] lg:max-w-full"
+                />
               </motion.div>
             </div>
           </div>
@@ -191,7 +172,7 @@ export default function About() {
                   className="text-center p-6 glass rounded-2xl"
                 >
                   <stat.icon className="w-8 h-8 text-primary mx-auto mb-4" />
-                  <p className="text-3xl md:text-4xl font-display font-bold text-gradient">
+                  <p className="text-3xl md:text-4xl font-bold text-gradient">
                     {stat.value}
                   </p>
                   <p className="text-muted-foreground text-sm mt-2">
@@ -215,7 +196,7 @@ export default function About() {
               <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
                 My Journey
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
                 Experience & Education
               </h2>
             </motion.div>
@@ -256,7 +237,7 @@ export default function About() {
 
                     {/* Content */}
                     <div className="relative z-10">
-                      <h3 className="text-xl lg:text-2xl font-display font-bold mb-2 group-hover:text-primary transition-colors duration-300">
+                      <h3 className="text-xl lg:text-2xl font-bold mb-2 group-hover:text-primary transition-colors duration-300">
                         {item.title}
                       </h3>
                       <p className="text-primary/80 font-medium mb-4">
@@ -282,7 +263,7 @@ export default function About() {
               className="mt-16 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
             />
             <div className="pt-20">
-              <h2 className="text-3xl text-center pb-5 md:pb-10 lg:pb-10 md:text-4xl lg:text-5xl font-display font-bold">
+              <h2 className="text-3xl text-center pb-5 md:pb-10 lg:pb-10 md:text-4xl lg:text-5xl font-bold">
                 THE MISSION
               </h2>
               <div>

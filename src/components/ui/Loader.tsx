@@ -1,12 +1,23 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-const Loader = ({ onFinish }) => {
-  const loaderRef = useRef(null);
-  const textRef = useRef(null);
-  const lineRef = useRef(null);
+interface LoaderProps {
+  onFinish: () => void;
+}
+
+const Loader = ({ onFinish }: LoaderProps) => {
+  const loaderRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onFinish();
+      return;
+    }
+
     const tl = gsap.timeline({
       defaults: { ease: "power3.out" },
       onComplete: () => {
@@ -19,14 +30,11 @@ const Loader = ({ onFinish }) => {
       },
     });
 
-    // Text entrance
     tl.fromTo(
       textRef.current,
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.5 }
     )
-
-      // Progress line animation
       .fromTo(
         lineRef.current,
         { scaleX: 0 },
@@ -37,14 +45,16 @@ const Loader = ({ onFinish }) => {
         },
         "-=0.2"
       )
-
-      // Subtle pulse before exit
       .to(textRef.current, {
         opacity: 0.7,
         duration: 0.15,
         yoyo: true,
         repeat: 1,
       });
+
+    return () => {
+      tl.kill();
+    };
   }, [onFinish]);
 
   return (
@@ -52,18 +62,15 @@ const Loader = ({ onFinish }) => {
       ref={loaderRef}
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black"
     >
-      <h1
+      <p
         ref={textRef}
         className="text-[#01D3E8] text-3xl tracking-[8px] font-semibold"
       >
         LOADING
-      </h1>
+      </p>
 
       <div className="w-40 h-[2px] bg-white/10 mt-6 overflow-hidden rounded-full">
-        <div
-          ref={lineRef}
-          className="h-full bg-[#01D3E8] rounded-full"
-        />
+        <div ref={lineRef} className="h-full bg-[#01D3E8] rounded-full" />
       </div>
     </div>
   );

@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import {
+  formatDbProject,
+  type DbProjectRow,
+  type ProjectItem,
+} from "@/lib/projects";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowRight, CheckCircle2, Layers } from "lucide-react";
+import { ExternalLink, Github, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -110,9 +115,11 @@ const item = {
 };
 
 export const ProjectsSection = () => {
-  const [projects, setProjects] = useState(staticProjects);
+  const [projects, setProjects] = useState<ProjectItem[]>(staticProjects);
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return;
+
     async function loadProjects() {
       try {
         const { data, error } = await supabase
@@ -123,20 +130,9 @@ export const ProjectsSection = () => {
         if (error) throw error;
         
         if (data && data.length > 0) {
-          const formatted = data.map((item: any) => ({
-            id: item.id,
-            title: item.title,
-            subtitle: item.category || "Full-Stack Project",
-            problem: item.problem || "Custom client requirements and modern digital architecture.",
-            solution: item.solution || item.description,
-            result: item.result || "Enhanced performance, high engagement, and client satisfaction.",
-            description: item.description,
-            tags: item.tags || [],
-            image: item.image,
-            liveUrl: item.live_url || "#",
-            githubUrl: item.github_url || "#",
-            category: item.category || "Full Stack",
-          }));
+          const formatted = (data as DbProjectRow[]).map((item) =>
+            formatDbProject(item, "Full Stack")
+          );
           // Display top 6 projects on homepage featured section
           setProjects(formatted.slice(0, 6));
         }
@@ -161,7 +157,7 @@ export const ProjectsSection = () => {
             <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
               Featured Case Studies
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
               Featured Projects
             </h2>
             <p className="text-muted-foreground mt-2 max-w-xl">
@@ -227,7 +223,7 @@ export const ProjectsSection = () => {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-display font-bold mb-1 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold mb-1 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-xs text-primary/80 font-medium mb-4">

@@ -31,25 +31,30 @@ export default function AIChatbot() {
   // Floating & Glowing animation using GSAP (same style as WhatsAppFloat)
   useEffect(() => {
     const el = buttonRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
-    // Floating animation
-    gsap.to(el, {
-      y: -10,
-      duration: 1,
+    const floatTween = gsap.to(el, {
+      y: -6,
+      duration: 1.4,
       repeat: -1,
       yoyo: true,
       ease: "power1.inOut",
     });
 
-    // Soft glowing pulse (purple shadow to match primary button theme)
-    gsap.to(el, {
-      boxShadow: "0px 0px 25px 6px rgba(168,85,247,0.6)",
-      duration: 1.5,
+    const glowTween = gsap.to(el, {
+      boxShadow: "0px 0px 20px 4px rgba(168,85,247,0.45)",
+      duration: 1.6,
       repeat: -1,
       yoyo: true,
       ease: "power1.inOut",
     });
+
+    return () => {
+      floatTween.kill();
+      glowTween.kill();
+    };
   }, []);
 
   // Auto-scroll to the bottom of messages
@@ -176,7 +181,7 @@ export default function AIChatbot() {
       <button
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed lg:bottom-40 bottom-24 lg:right-20 right-5 z-[999] bg-primary text-primary-foreground p-4 rounded-full shadow-lg transition-transform duration-300 hover:scale-110 flex items-center justify-center border border-primary/20 glow-primary"
+        className="fixed bottom-[76px] right-4 sm:bottom-[84px] sm:right-6 z-40 w-12 h-12 bg-primary text-primary-foreground rounded-full shadow-lg transition-transform duration-300 hover:scale-110 flex items-center justify-center border border-primary/20 glow-primary"
         aria-label="Toggle AI Assistant"
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -188,7 +193,7 @@ export default function AIChatbot() {
               exit={{ rotate: 90, opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <X size={28} />
+              <X size={24} />
             </motion.div>
           ) : (
             <motion.div
@@ -199,8 +204,8 @@ export default function AIChatbot() {
               transition={{ duration: 0.2 }}
               className="relative"
             >
-              <Bot size={28} />
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-primary-foreground animate-pulse" />
+              <Bot size={24} />
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-primary-foreground motion-safe:animate-pulse" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -214,7 +219,7 @@ export default function AIChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed lg:bottom-60 bottom-40 lg:right-20 right-5 z-[998] w-[calc(100vw-40px)] sm:w-[380px] h-[500px] rounded-2xl glass border border-white/10 shadow-2xl flex flex-col overflow-hidden bg-background/95 backdrop-blur-md"
+            className="fixed bottom-[136px] right-4 sm:bottom-[144px] sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[380px] h-[min(460px,calc(100vh-160px))] rounded-2xl glass border border-white/10 shadow-2xl flex flex-col overflow-hidden bg-background/95 backdrop-blur-md"
           >
             {/* Header */}
             <div className="p-4 border-b border-white/10 flex items-center justify-between bg-primary/5">
@@ -223,7 +228,7 @@ export default function AIChatbot() {
                   <Sparkles className="text-primary" size={20} />
                 </div>
                 <div>
-                  <h3 className="font-display font-semibold text-sm">Nafij's Assistant</h3>
+                  <h3 className="font-semibold text-sm">Nafij's Assistant</h3>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                     <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">Online</span>
@@ -232,6 +237,7 @@ export default function AIChatbot() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
+                aria-label="Close AI Assistant"
                 className="text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-white/5 transition-colors"
               >
                 <X size={18} />
@@ -313,6 +319,7 @@ export default function AIChatbot() {
               />
               <button
                 type="submit"
+                aria-label="Send message"
                 disabled={isLoading || !input.trim()}
                 className="bg-primary text-primary-foreground p-2 rounded-xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center glow-primary"
               >

@@ -59,7 +59,7 @@ export default function Contact() {
           description: data.message || "Something went wrong. Please try again.",
         });
       }
-    } catch (error) {
+    } catch {
       toast({
         variant: "destructive",
         title: "Network Error",
@@ -85,7 +85,7 @@ export default function Contact() {
               <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
                 Contact
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 Let's Build Something <span className="text-gradient">Amazing Together</span>
               </h1>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
@@ -100,7 +100,7 @@ export default function Contact() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <h2 className="text-2xl font-display font-semibold mb-6">
+                <h2 className="text-2xl font-semibold mb-6">
                   Get In Touch
                 </h2>
                 <p className="text-muted-foreground mb-8">
@@ -132,7 +132,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-display font-semibold mb-4">
+                  <h3 className="text-lg font-semibold mb-4">
                     Follow Me
                   </h3>
                   <div className="flex gap-4">
@@ -159,7 +159,7 @@ export default function Contact() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="glass p-8 rounded-2xl"
               >
-                <h2 className="text-2xl font-display font-semibold mb-6">
+                <h2 className="text-2xl font-semibold mb-6">
                   Send a Message
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-6">

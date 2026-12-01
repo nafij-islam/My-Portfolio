@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { Github, Linkedin, Twitter, Mail, Youtube, Facebook, MessageCircle } from "lucide-react";
@@ -17,7 +15,7 @@ const socialLinks = [
 export const Footer = () => {
   return (
     <footer className="border-t border-border bg-card/30">
-      <div className="container mx-auto px-6 py-12">
+      <div className="container mx-auto px-6 pt-12 pb-24 sm:pb-14">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link href="/" className="group py-1">

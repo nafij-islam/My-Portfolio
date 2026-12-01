@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import {
+  formatDbProject,
+  type DbProjectRow,
+  type ProjectItem,
+} from "@/lib/projects";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -137,10 +142,12 @@ const staticProjects = [
 ];
 
 export default function Projects() {
-  const [allProjects, setAllProjects] = useState(staticProjects);
+  const [allProjects, setAllProjects] = useState<ProjectItem[]>(staticProjects);
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return;
+
     async function loadProjects() {
       try {
         const { data, error } = await supabase
@@ -151,20 +158,9 @@ export default function Projects() {
         if (error) throw error;
         
         if (data && data.length > 0) {
-          const formatted = data.map((item: any) => ({
-            id: item.id,
-            title: item.title,
-            subtitle: item.category || "Full-Stack Project",
-            problem: item.problem || "Custom client requirements and modern digital architecture.",
-            solution: item.solution || item.description,
-            result: item.result || "Enhanced performance, high engagement, and client satisfaction.",
-            description: item.description,
-            tags: item.tags || [],
-            image: item.image,
-            liveUrl: item.live_url || "#",
-            githubUrl: item.github_url || "#",
-            category: item.category || "Shopify",
-          }));
+          const formatted = (data as DbProjectRow[]).map((item) =>
+            formatDbProject(item, "Shopify")
+          );
           setAllProjects(formatted);
         }
       } catch (err) {
@@ -195,7 +191,7 @@ export default function Projects() {
               <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
                 Portfolio Showcase
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 Featured <span className="text-gradient">Projects</span>
               </h1>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
@@ -271,7 +267,7 @@ export default function Projects() {
                       </div>
 
                       <div className="p-6">
-                        <h3 className="text-xl font-display font-bold mb-1 group-hover:text-primary transition-colors">
+                        <h3 className="text-xl font-bold mb-1 group-hover:text-primary transition-colors">
                           {project.title}
                         </h3>
                         <p className="text-xs text-primary/80 font-medium mb-4">

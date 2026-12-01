@@ -3,21 +3,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Code2, 
   Palette, 
   ShoppingBag, 
-  Zap, 
   Globe, 
   Database,
   Cpu,
-  Layers,
-  Sparkles
+  type LucideIcon,
 } from "lucide-react";
 
 interface SkillCategory {
   id: string;
   name: string;
-  icon: any;
+  icon: LucideIcon;
   description: string;
   skills: { name: string; level: number; tags: string[] }[];
 }
@@ -105,7 +102,7 @@ export const SkillsSection = () => {
           <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
             Technical Expertise
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             Skills & Technologies
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -160,7 +157,7 @@ export const SkillsSection = () => {
                       <category.icon className="text-primary" size={24} />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-lg">{category.name}</h3>
+                      <h3 className="font-bold text-lg">{category.name}</h3>
                       <p className="text-xs text-muted-foreground line-clamp-1">{category.description}</p>
                     </div>
                   </div>
