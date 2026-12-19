@@ -6,9 +6,9 @@ import { heroServices } from "@/data/services";
  */
 export function WhatIDoSection() {
   return (
-    <section className="py-12 md:py-16 bg-card/30">
+    <section className="py-12 md:py-16 border-t border-[var(--separator)] bg-[var(--bg)]">
       <div className="container mx-auto px-6">
-        <h2 className="text-primary text-sm font-medium tracking-wider uppercase mb-6">
+        <h2 className="text-[12px] font-semibold text-[var(--text-2)] mb-5">
           What I Do
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

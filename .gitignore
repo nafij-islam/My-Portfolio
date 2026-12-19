@@ -25,4 +25,12 @@ dist-ssr
 
 # Next.js
 .next/
+.next-dev/
 out/
+
+# Raw unoptimized source media (kept locally, excluded from deployment)
+/assets-source/
+
+# Playwright artifacts
+test-results/
+playwright-report/

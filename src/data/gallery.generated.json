@@ -1,0 +1,192 @@
+[
+  {
+    "id": "gallery-01",
+    "thumb": "/gallery/thumb/gallery-01.webp",
+    "medium": "/gallery/medium/gallery-01.webp",
+    "full": "/gallery/full/gallery-01.webp",
+    "width": 720,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAQBACdASoQABwAPtFUo0uoJKMhsAgBABoJQAB8n0GzCgnatHbIfYxKAAD+1G249zHsfnX+n3i21oQWVglqv+Py2x/zI5WbXquMgNO+LfhvjX3h5ikfsFlC7ENMmvdKjajuIiFsDV++/upg+AXyz4CrTJP2W8I7vVBkaxKO3utr+O5z1NGuSO2lS2l7oGhEcR6aN76mfx+z9tefrlloAL73f4eFc2VHSSHxgXU9vrz/t1UuPZ3hLcXj+NDhfFzQd+4RTpxeF9vhaatLvVXcBwwLKQRzvB5XmifwpP+b/2AAAA==",
+    "alt": "Nafij Islam, photo 1"
+  },
+  {
+    "id": "gallery-02",
+    "thumb": "/gallery/thumb/gallery-02.webp",
+    "medium": "/gallery/medium/gallery-02.webp",
+    "full": "/gallery/full/gallery-02.webp",
+    "width": 1040,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoQABQAPtFUo0uoJKMhsAgBABoJaQAASos3ScWrplbXnYcAAP7uoZ2K/Y1meNM5bnjhq+KhSOd99K6XFCPalxOR45Ph1xo4JWsmI4Rf9k1VPkfFzMShqkdM6/ajJU01JfAcdeDvj9PioUZXvQAAAA==",
+    "alt": "Nafij Islam, photo 2"
+  },
+  {
+    "id": "gallery-03",
+    "thumb": "/gallery/thumb/gallery-03.webp",
+    "medium": "/gallery/medium/gallery-03.webp",
+    "full": "/gallery/full/gallery-03.webp",
+    "width": 836,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQABkAPtFWo0uoJKMhsAgBABoJZQC/WMgCuS9LEK0iAHGyU0AA/lRpnoX5wz00F3OrIvZyLxKKzYWyuppJqllAQJetO6jeAu7nS5OHCVcqzA/7e8RFVFBj/f9Qf9b+CVQ1isxpkNNNt84L6fY0fvUwg3HNRDHgwg25oTaGc6cbqAAA",
+    "alt": "Nafij Islam, photo 3"
+  },
+  {
+    "id": "gallery-04",
+    "thumb": "/gallery/thumb/gallery-04.webp",
+    "medium": "/gallery/medium/gallery-04.webp",
+    "full": "/gallery/full/gallery-04.webp",
+    "width": 720,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBQCdASoQABwAPtFUo0uoJKMhsAgBABoJZgC7DiQDsBrAt8huFU3j7KN4D8l+DFrAAP0r56sIztJbb+txk/E0917pGbfHjHkB+LP54s3yP5Hl5xQ43oiJ21KGJATkjBvg4ED6KxSPp4vuBV9PFN0EBeuGuMGrUKbr2G7Y+KoK8Uj9alFQ0MQPPqEo8F7Rtw9Y5/06U3DxmtM5XVm7mIolevQb7R6eBIxkMuAl3y9K0XD5jeSe9kZQQwyTA9XoZMgtLULmfZbVAjgcRQdzb2dQw32AdS/f6hLXiVLgqAA=",
+    "alt": "Nafij Islam, photo 4"
+  },
+  {
+    "id": "gallery-05",
+    "thumb": "/gallery/thumb/gallery-05.webp",
+    "medium": "/gallery/medium/gallery-05.webp",
+    "full": "/gallery/full/gallery-05.webp",
+    "width": 1280,
+    "height": 968,
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQAAwAAsBMJbAC7AEem1E1+6y4AAD+2B/NsuTIFsTcR1QHKWUaWQ/ujVLHaIn2molwRJNtyKJYc6J25BcZgbE0GwxL1Ok2/rKug3b45qvQn2vKNvKsHvU1wAX/I589RLvfvozP7LP5jLzQAAA=",
+    "alt": "Nafij Islam, photo 5"
+  },
+  {
+    "id": "gallery-06",
+    "thumb": "/gallery/thumb/gallery-06.webp",
+    "medium": "/gallery/medium/gallery-06.webp",
+    "full": "/gallery/full/gallery-06.webp",
+    "width": 1153,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBACdASoQABIAPtFUo0uoJKMhsAgBABoJQBdgMYOTNE4CSs3TI4yfyAAA/lTuTJ4wpWytC3HQQJ9hlcTDXGd7FIr3YH6qgV0iRzGuLWAeoqisiCjYoLY1XU210rKQ9BBIku39gBS9vWLKatO7cybeFlkKLDdafeujNXeJEySj/AirIkp1qeJbgbC/FeEPuiwIaK/G+SvK0o38Vu9gAA==",
+    "alt": "Nafij Islam, photo 6"
+  },
+  {
+    "id": "gallery-07",
+    "thumb": "/gallery/thumb/gallery-07.webp",
+    "medium": "/gallery/medium/gallery-07.webp",
+    "full": "/gallery/full/gallery-07.webp",
+    "width": 891,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBACdASoQABcAPtFUo0uoJKMhsAgBABoJQBdgMYnTDtPiazPM1RrVBLgsAP7lJhx9aksYWIMra/aJ3SpZfi2SOoebkB5NMBp8oI8gbwkZCaaSo2bVrMtEcsxd3yjg51jFFK0iogpWfzrgrX5lzzDKv8Y+pNlhn1QE2xelkj+DYKjx6XLDdLuJ/hw26PF36xoXZu4quflOaZVGARAzVIjEbdQP7xZSVna8jsOAAAA=",
+    "alt": "Nafij Islam, photo 7"
+  },
+  {
+    "id": "gallery-08",
+    "thumb": "/gallery/thumb/gallery-08.webp",
+    "medium": "/gallery/medium/gallery-08.webp",
+    "full": "/gallery/full/gallery-08.webp",
+    "width": 720,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAACwBQCdASoQABwAPtFWo0uoJKMhsAgBABoJbACdIMm6A5+CySy9WS9hYs2/KsPjB0WnPOvN//AA/GciSMshkdF9wBqTWa88mkPQyvjuGVR2xCF6A1pUj+ziJh2QjqKq/aYgJgn9lHbwdf4SS47nmbKkiw/4MnZDuIpMs6xfTVOeTf4yBKUPxJuddYQz/vryExpa4U6ZMtX/5vN+Z6oUR+XKqGQO4Yy/Y9gqq3zKfA+dUWcUcy9MrwD65j6KVxoNtzpkooOuUSvHo2yleXKHJ5Zj/+wY1UOSb8L3MzlyKrMiRlRfJ3vnHbyo14FV5QX1+Y5MWYvGdF/ebgM5AyMjBTy5hvCtg5Upe7LAAA==",
+    "alt": "Nafij Islam, photo 8"
+  },
+  {
+    "id": "gallery-09",
+    "thumb": "/gallery/thumb/gallery-09.webp",
+    "medium": "/gallery/medium/gallery-09.webp",
+    "full": "/gallery/full/gallery-09.webp",
+    "width": 842,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBACdASoQABgAPtFUo0uoJKMhsAgBABoJQBOkGUf/DyOHlkx3iEEMtR1WyzsAAP5mzzHlcQS5I1pMOM1ijaDPOGGLsxdobzDlmUXcYhiozKep4NzyjYkT4XWCuHg8gcaXoD7pUWA2gCo0Y+opmx9bFsI61SB0V9wzmGac6vXi9xvDp3JqX83IMI1sR9l6oJVeqqW59SEfb1djcU++J7j1OWG20gB3qGJW/4VQgHZOjbF/V+O+fLlKlFMRK2bfe4LpOZFsgAA=",
+    "alt": "Nafij Islam, photo 9"
+  },
+  {
+    "id": "gallery-10",
+    "thumb": "/gallery/thumb/gallery-10.webp",
+    "medium": "/gallery/medium/gallery-10.webp",
+    "full": "/gallery/full/gallery-10.webp",
+    "width": 935,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBACdASoQABYAPtFUo0uoJKMhsAgBABoJbACdAywTogig1TBOkaHqLZNu9oAA9oD11Q2z87PaCZNh5YQHq52NL8/DB6B+t0kMXCB6/EExoOQzTWeGVpO/gEf3evh1UruBHKfVSl7okXvN74xiaFx1h1Y/RisQXJCs+fyNGBJkiOdm1Ch4U2l9jbxQzLF+KxWXK4Y5j80+uYAA",
+    "alt": "Nafij Islam, photo 10"
+  },
+  {
+    "id": "gallery-11",
+    "thumb": "/gallery/thumb/gallery-11.webp",
+    "medium": "/gallery/medium/gallery-11.webp",
+    "full": "/gallery/full/gallery-11.webp",
+    "width": 735,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBACdASoQABwAPtFUo0uoJKMhsAgBABoJZQDH5B+B4iyjNVphTW1UCwAA984bxBxEYvJMowwYYpqJtcWyj4TmG1e5MlFmaubwVyzal92T5D6WyFUHHWxA8aHs+6btRE8EsrZWY2mEdByw+06NzLbWIQ7ftypK6u5FxZNwub5H+pYaIDPYJ7dF/JmT/P4T80+IksD8wGJcQvcZ0SejEmwsQAA=",
+    "alt": "Nafij Islam, photo 11"
+  },
+  {
+    "id": "gallery-12",
+    "thumb": "/gallery/thumb/gallery-12.webp",
+    "medium": "/gallery/medium/gallery-12.webp",
+    "full": "/gallery/full/gallery-12.webp",
+    "width": 1279,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAgCdASoQABAAAsBMJYwCdAYvDuQEa+mFixp/0AD+0P/h6uxzKKxIDXHNkLEV/iJ1x3ZqOHDE0VmRpWDtxFqY12BtRo4MU9NDXXfPx7oV1C7H9kxFewuN3eUXZgPFkbVCCePcTIA67ICrqzDYTQzgnY6aQWpAioAAAA==",
+    "alt": "Nafij Islam, photo 12"
+  },
+  {
+    "id": "gallery-13",
+    "thumb": "/gallery/thumb/gallery-13.webp",
+    "medium": "/gallery/medium/gallery-13.webp",
+    "full": "/gallery/full/gallery-13.webp",
+    "width": 1280,
+    "height": 720,
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkAAsBMJagCdAED+M/M/JmAAP4JO5N/OjqkY9e1Xb+Qd7jnf5xVouV26Twk6f30jUEAK8LuLVkVIouytQX0fTEcJdqW5FmXaKWI0PgAAA==",
+    "alt": "Nafij Islam, photo 13"
+  },
+  {
+    "id": "gallery-14",
+    "thumb": "/gallery/thumb/gallery-14.webp",
+    "medium": "/gallery/medium/gallery-14.webp",
+    "full": "/gallery/full/gallery-14.webp",
+    "width": 773,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABwBACdASoQABsAPtFUo0uoJKMhsAgBABoJbACdMoHgAFQIK0B3tE7k8ZxRsAD+7qGNx6qGjkjHjpMWHOfKmquBtiCN8O4Mv60cGANAJDv9FC/34+b1fcuOBRI7/jglIj8kNFhPjusjj6+oHq7myySL1zuBdBERpmHzmMbHz4KNFuOzDqa0/ytZhdMN3yp+60c+r93awp1Xac+y8xYZj35aZ+il9mffOAxqZ+HG5hQQ5ZV+B3yiUoW7JHLVsmqju4/r2S+RlG5cFVDwlCJ99/nQOM8YAAAA",
+    "alt": "Nafij Islam, photo 14"
+  },
+  {
+    "id": "gallery-15",
+    "thumb": "/gallery/thumb/gallery-15.webp",
+    "medium": "/gallery/medium/gallery-15.webp",
+    "full": "/gallery/full/gallery-15.webp",
+    "width": 1279,
+    "height": 891,
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQAgCdASoQAAsAAsBMJZgCdAYv/zeeRErYaQAA/tvH/GFg7HyN1BV6rGoEOOTepPA+1QV7c4tyg3Y5wsofL9dIqyeWOI6qKMMy5z+hl+f23L4+QZKlwVY+3MgDiX3fQFxbQHKHqDm43mQaEu27mwAA",
+    "alt": "Nafij Islam, photo 15"
+  },
+  {
+    "id": "gallery-16",
+    "thumb": "/gallery/thumb/gallery-16.webp",
+    "medium": "/gallery/medium/gallery-16.webp",
+    "full": "/gallery/full/gallery-16.webp",
+    "width": 719,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABwBQCdASoQAB0APtFUo0uoJKMhsAgBABoJbACdMoR4PoM4EGAEEKHwcI6GcCYcWFy66CQAAP4fL3nHpTR35b98YdWjUMiDg6IlveYJXF+/No8JjvVb/pRl1u0/2mdGRCw1OJIJ9e1yW5e7n7gzrhb0lsBDLbNjcphJKOMASrAOn9u6OuK4sNUvda2szH68UBx+sXVDwzVOLXB6wTIf+fmQFBGDVMdrS2u+1GT9KZQ3IhoWYTNqsW/fXZf+rZmLH79rSXWST9ulEhbbFvkeX/lnqdcA7ik18/fwAA==",
+    "alt": "Nafij Islam, photo 16"
+  },
+  {
+    "id": "gallery-17",
+    "thumb": "/gallery/thumb/gallery-17.webp",
+    "medium": "/gallery/medium/gallery-17.webp",
+    "full": "/gallery/full/gallery-17.webp",
+    "width": 1083,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoQABMAPtFUo0uoJKMhsAgBABoJYwAAKFHJ64ImLtXQWoAA94zf/FiqEkH8sH2oo1q3v70WxrvFGN80HHuC4bgLpd/K+sx+m/1prewCl9n32aXI/9vkFT2Ksd38jpLoxPfk82B/+w4wAA==",
+    "alt": "Nafij Islam, photo 17"
+  },
+  {
+    "id": "gallery-18",
+    "thumb": "/gallery/thumb/gallery-18.webp",
+    "medium": "/gallery/medium/gallery-18.webp",
+    "full": "/gallery/full/gallery-18.webp",
+    "width": 720,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABwAPtFUo0uoJKMhsAgBABoJQBOgA4mbE1JWPrKcCSe4AADeSZkwLvzRe0E+Q3AYtMBYyjWHz/5c0vGyFL8G5wM0u8hico65fhqP1LYpM16kTP786QcPBjPuq91srbl9Xd6A4UrU8pSLmsfHHeNilBOLy0svLA+k7jvN20KcteNRkvygggnJoAA=",
+    "alt": "Nafij Islam, photo 18"
+  },
+  {
+    "id": "gallery-19",
+    "thumb": "/gallery/thumb/gallery-19.webp",
+    "medium": "/gallery/medium/gallery-19.webp",
+    "full": "/gallery/full/gallery-19.webp",
+    "width": 812,
+    "height": 1280,
+    "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACwBACdASoQABkAPtFUo0uoJKMhsAgBABoJZACdMoADgBn1V6AanrmmYzxePSgAAP3bzro5QS8mH1CPfMF3sCO2NKP1/h0HhKfoNU+toOcTj0QBnVCXVhFrwYqGahwzO4RJeSokI/10Oeil9XFUM7/acLGZybag0Q8gCE9f0YZ5xoSOae+stpjsJ6OlC0gjoRDufUedEK5FKyY70uvTS4HFEqfbtBN6300NWOdXSbwiDE5YCxKAAA==",
+    "alt": "Nafij Islam, photo 19"
+  }
+]

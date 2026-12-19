@@ -1,14 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import AppProviders from "@/components/providers/AppProviders";
-import "../index.css";
+import { projects } from "@/data/projects";
+import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nafij.com"),
@@ -68,9 +75,9 @@ export const metadata: Metadata = {
       "Nafij Islam is a Full Stack Developer and Web Developer specializing in React, Next.js, Shopify, Bubble.io, SaaS applications, and custom web development solutions.",
     images: [
       {
-        url: "https://www.nafij.com/nafij-og.png",
-        width: 1200,
-        height: 630,
+        url: "/nafij-islam-og.png",
+        width: 1919,
+        height: 902,
         alt: "Nafij Islam - Full Stack Developer, Shopify & Bubble.io Expert",
       },
     ],
@@ -80,7 +87,7 @@ export const metadata: Metadata = {
     title: "Nafij Islam | Full Stack Developer | Web Developer | Shopify & Bubble.io Expert",
     description:
       "Nafij Islam is a Full Stack Developer and Web Developer specializing in React, Next.js, Shopify, Bubble.io, SaaS applications, and custom web development solutions.",
-    images: ["https://www.nafij.com/nafij-og.png"],
+    images: ["/nafij-islam-og.png"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -98,7 +105,7 @@ const jsonLd = {
       "name": "Nafij Islam",
       "alternateName": "Nafij",
       "url": "https://www.nafij.com/",
-      "image": "https://www.nafij.com/Nafij-Islam.png",
+      "image": "https://www.nafij.com/profile/profile-1200.webp",
       "jobTitle": "Full Stack Developer",
       "description":
         "Nafij Islam is a Full Stack Developer and Web Developer specializing in React, Next.js, Shopify, Bubble.io, SaaS applications, and custom web development solutions.",
@@ -137,7 +144,7 @@ const jsonLd = {
       "@id": "https://www.nafij.com/#service",
       "name": "Nafij Islam - Full Stack Web & Software Development Services",
       "url": "https://www.nafij.com/",
-      "image": "https://www.nafij.com/Nafij-Islam.png",
+      "image": "https://www.nafij.com/profile/profile-1200.webp",
       "logo": "https://www.nafij.com/nafij-islam-logo.png",
       "description":
         "Professional Full Stack Web Development, custom Shopify stores, Bubble.io SaaS applications, and responsive digital products for international clients.",
@@ -174,6 +181,30 @@ const jsonLd = {
       "mainEntity": {
         "@id": "https://www.nafij.com/#nafij-islam"
       }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.nafij.com/#projects",
+      "name": "Featured & Portfolio Projects by Nafij Islam",
+      "numberOfItems": projects.length,
+      "itemListElement": projects.map((project, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "item": {
+          "@type": "CreativeWork",
+          "name": project.title,
+          "description": project.description,
+          "image": `https://www.nafij.com${project.image}`,
+          "url":
+            project.liveUrl && project.liveUrl !== "#"
+              ? project.liveUrl
+              : "https://www.nafij.com/projects",
+          "keywords": project.tags.join(", "),
+          "creator": {
+            "@id": "https://www.nafij.com/#nafij-islam"
+          }
+        }
+      }))
     }
   ]
 };
@@ -186,6 +217,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <head>
+        <link rel="preload" as="image" href="/profile/profile-128.webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

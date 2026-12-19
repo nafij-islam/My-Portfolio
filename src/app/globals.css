@@ -1,0 +1,804 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core neutrals */
+  --bg: #1e1e1e;
+  --bg-elevated: #2c2c2e;
+  --bg-sidebar: rgba(40, 40, 40, 0.6);
+  --separator: rgba(255, 255, 255, 0.08);
+  --fill: rgba(255, 255, 255, 0.08);
+  --fill-hover: rgba(255, 255, 255, 0.12);
+
+  /* Text hierarchy */
+  --text: rgba(255, 255, 255, 0.92);
+  --text-2: rgba(255, 255, 255, 0.55);
+  --text-3: rgba(255, 255, 255, 0.35);
+
+  /* Single accent */
+  --accent: #0a84ff;
+
+  /* macOS Desktop Widget proportions */
+  --widget-gap: 16px;
+  --widget-sm: clamp(150px, 11.85vw, 170px);
+  --widget-md: clamp(316px, 25vw, 360px);
+  --widget-lg: clamp(332px, 26.1vw, 376px);
+
+  /* Semantic */
+  --error: #ff453a;
+  --success: #30d158;
+
+  /* Traffic lights */
+  --traffic-red: #ff5f57;
+  --traffic-yellow: #febc2e;
+  --traffic-green: #28c840;
+
+  /* shadcn compatibility mappings */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg-elevated);
+  --card-foreground: var(--text);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--fill);
+  --secondary-foreground: var(--text);
+  --muted: var(--fill);
+  --muted-foreground: var(--text-2);
+  --accent-foreground: #ffffff;
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
+  --border: var(--separator);
+  --input: var(--separator);
+  --ring: var(--accent);
+  --radius: 10px;
+}
+
+html[data-accent="blue"] {
+  --accent: #0a84ff;
+}
+
+html[data-accent="purple"] {
+  --accent: #bf5af2;
+}
+
+html[data-accent="pink"] {
+  --accent: #ff375f;
+}
+
+html[data-accent="orange"] {
+  --accent: #ff9f0a;
+}
+
+html[data-accent="green"] {
+  --accent: #30d158;
+}
+
+html[data-accent="graphite"] {
+  --accent: #8e8e93;
+}
+
+html[data-theme="light"] {
+  --bg: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --bg-sidebar: rgba(242, 242, 247, 0.72);
+  --separator: rgba(0, 0, 0, 0.1);
+  --fill: rgba(0, 0, 0, 0.05);
+  --fill-hover: rgba(0, 0, 0, 0.09);
+  --text: rgba(0, 0, 0, 0.88);
+  --text-2: rgba(0, 0, 0, 0.55);
+  --text-3: rgba(0, 0, 0, 0.36);
+}
+
+@layer base {
+  * {
+    border-color: var(--separator);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: -0.011em;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: #ffffff;
+  }
+}
+
+/* macOS Desktop & Wallpaper */
+.os-desktop-root {
+  background-color: #0b101b;
+  color: var(--text);
+}
+
+.os-wallpaper-fallback[data-wp="default"],
+.os-wallpaper-swatch[data-wp="default"] {
+  background: radial-gradient(circle at 22% 24%, #1a2d4a 0%, #0e1726 52%, #070b12 100%);
+}
+
+.os-wallpaper-fallback[data-wp="deep-blue"],
+.os-wallpaper-swatch[data-wp="deep-blue"] {
+  background: linear-gradient(135deg, #0b192e 0%, #102542 45%, #070e1c 100%);
+}
+
+.os-wallpaper-fallback[data-wp="purple-dusk"],
+.os-wallpaper-swatch[data-wp="purple-dusk"] {
+  background: linear-gradient(135deg, #1b122a 0%, #2a183b 48%, #0e0b18 100%);
+}
+
+.os-wallpaper-fallback[data-wp="dark-graphite"],
+.os-wallpaper-swatch[data-wp="dark-graphite"] {
+  background: linear-gradient(135deg, #18181a 0%, #232327 50%, #101012 100%);
+}
+
+.os-wallpaper-scrim {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+/* Classic & Shared Page Utility */
+.glass {
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* Swatches in Settings */
+.os-accent-swatch[data-swatch="blue"] {
+  background-color: #0a84ff;
+}
+.os-accent-swatch[data-swatch="purple"] {
+  background-color: #bf5af2;
+}
+.os-accent-swatch[data-swatch="pink"] {
+  background-color: #ff375f;
+}
+.os-accent-swatch[data-swatch="orange"] {
+  background-color: #ff9f0a;
+}
+.os-accent-swatch[data-swatch="green"] {
+  background-color: #30d158;
+}
+.os-accent-swatch[data-swatch="graphite"] {
+  background-color: #8e8e93;
+}
+
+/* Windows */
+.os-window {
+  background: rgba(30, 30, 30, 0.88);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.6),
+    0 22px 70px 4px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.os-window[data-focused="false"] {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.45),
+    0 12px 34px 2px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="light"] .os-window {
+  background: rgba(246, 246, 248, 0.92);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.16),
+    0 22px 60px 2px rgba(0, 0, 0, 0.22);
+}
+
+.os-titlebar {
+  height: 52px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.os-sidebar {
+  background: var(--bg-sidebar);
+  border-right: 0.5px solid var(--separator);
+}
+
+.os-sidebar-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.os-sidebar-row {
+  border-radius: 6px;
+  color: var(--text-2);
+  font-size: 13px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.os-sidebar-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.os-sidebar-row[data-selected="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.os-window[data-focused="false"] .os-sidebar-row[data-selected="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+/* Menu Bar & Popovers */
+.os-menubar {
+  height: 28px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-bottom: 0.5px solid var(--separator);
+  color: var(--text);
+}
+
+.os-popover {
+  background: rgba(40, 40, 40, 0.9);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+.os-menu-item {
+  height: 22px;
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.os-menu-item:hover:not(:disabled),
+.os-menu-item[data-highlighted="true"]:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Dock & Tooltips */
+.os-dock {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.os-dock-tooltip {
+  background: rgba(40, 40, 40, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Translucent Desktop Widgets */
+.os-widget {
+  background: rgba(30, 30, 30, 0.55);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Surface Cards */
+.os-card {
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--separator);
+  border-radius: 10px;
+}
+
+.os-card-interactive {
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--separator);
+  border-radius: 10px;
+  transition: background-color 120ms ease;
+}
+
+.os-card-interactive:hover {
+  background: var(--fill-hover);
+}
+
+/* Buttons */
+.os-btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: filter 120ms ease, opacity 120ms ease;
+}
+
+.os-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.os-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.os-btn-secondary {
+  background: var(--fill);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.os-btn-secondary:hover:not(:disabled) {
+  background: var(--fill-hover);
+}
+
+.os-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.os-btn-danger {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 120ms ease;
+}
+
+.os-btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 24%, transparent);
+}
+
+/* Inputs & Tags */
+.os-input {
+  background: var(--fill);
+  border: 1px solid var(--separator);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.os-input::placeholder {
+  color: var(--text-3);
+}
+
+.os-input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.os-tag {
+  font-size: 11px;
+  line-height: 1.4;
+  background: var(--fill);
+  color: var(--text-2);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.os-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* Traffic Lights */
+.os-traffic-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.72);
+  transition: background-color 120ms ease;
+}
+
+.os-traffic-close {
+  background-color: var(--traffic-red);
+}
+.os-traffic-close svg {
+  stroke: #4d0000;
+}
+.os-traffic-min {
+  background-color: var(--traffic-yellow);
+}
+.os-traffic-min svg {
+  stroke: #995700;
+}
+.os-traffic-max {
+  background-color: var(--traffic-green);
+}
+.os-traffic-max svg {
+  stroke: #006500;
+}
+
+.os-window[data-focused="false"] .os-traffic-btn {
+  background-color: #4a4a4a;
+}
+
+.os-window[data-focused="false"] .os-traffic-btn svg {
+  stroke: rgba(0, 0, 0, 0.55);
+}
+
+.os-window[data-focused="false"]:hover .os-traffic-close {
+  background-color: var(--traffic-red);
+}
+.os-window[data-focused="false"]:hover .os-traffic-close svg {
+  stroke: #4d0000;
+}
+.os-window[data-focused="false"]:hover .os-traffic-min {
+  background-color: var(--traffic-yellow);
+}
+.os-window[data-focused="false"]:hover .os-traffic-min svg {
+  stroke: #995700;
+}
+.os-window[data-focused="false"]:hover .os-traffic-max {
+  background-color: var(--traffic-green);
+}
+.os-window[data-focused="false"]:hover .os-traffic-max svg {
+  stroke: #006500;
+}
+
+/* Calendar Icon & Widget Today Circle */
+.os-cal-squircle {
+  border-radius: 22%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #efefef 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.os-cal-band {
+  background: linear-gradient(180deg, #f0544f 0%, #dc2626 100%);
+  color: #ffffff;
+}
+
+.os-cal-day {
+  color: #18181b;
+}
+
+.os-cal-today {
+  background-color: var(--error);
+  color: #ffffff;
+}
+
+/* Calendar Icon SVG fills (keeps SVGs free of hex literals in TSX) */
+.os-svg-cal-paper {
+  fill: #f4f4f6;
+}
+.os-svg-cal-band {
+  fill: #dc2626;
+}
+.os-svg-cal-text-white {
+  fill: #ffffff;
+}
+.os-svg-cal-text-dark {
+  fill: #18181b;
+}
+.os-svg-cal-border {
+  stroke: rgba(0, 0, 0, 0.12);
+}
+
+/* Desktop & Doc File SVGs */
+.os-file-folder-back {
+  fill: #0070e0;
+}
+
+.os-file-folder-fill {
+  fill: #3996ff;
+  stroke: rgba(255, 255, 255, 0.25);
+}
+
+.os-file-paper-fill {
+  fill: #f5f5f7;
+  stroke: rgba(0, 0, 0, 0.14);
+}
+
+.os-file-paper-fold {
+  fill: #e5e5ea;
+  stroke: rgba(0, 0, 0, 0.1);
+}
+
+.os-file-paper-accent {
+  fill: rgba(10, 132, 255, 0.14);
+  stroke: #0a84ff;
+}
+
+.os-file-paper-line {
+  stroke: rgba(0, 0, 0, 0.24);
+}
+
+.os-desktop-label-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Tiny Green Available Dot (only dot + form success) */
+.os-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--success);
+  flex-shrink: 0;
+}
+
+/* Toast Semantic Error */
+.os-toast-destructive {
+  background-color: var(--bg-elevated);
+  border-color: var(--error);
+  color: var(--text);
+}
+
+/* Slim Overlay Scrollbars */
+.os-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.os-scroll:hover,
+.os-scroll:focus-within {
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.os-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.os-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.os-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.os-scroll:hover::-webkit-scrollbar-thumb,
+.os-scroll:focus-within::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* iOS Home & Boot Screen */
+.os-boot-backdrop {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.os-ios-dock {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+}
+
+.os-ios-app-bg {
+  background-color: var(--bg);
+}
+
+/* Photos App Library Grid & Viewer */
+.os-gallery-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .os-gallery-grid {
+    gap: 10px;
+    grid-template-columns: repeat(var(--gallery-cols, 4), minmax(0, 1fr));
+  }
+}
+
+.os-gallery-viewer-backdrop {
+  background-color: var(--bg);
+}
+
+/* Desktop Selected Icon State */
+.os-desktop-icon[data-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+/* Redesigned macOS Desktop & Notification Center Widgets */
+.os-macos-widget {
+  background: rgba(30, 30, 30, 0.5);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 22px;
+  padding: 16px;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --text: rgba(255, 255, 255, 0.92);
+  --text-2: rgba(255, 255, 255, 0.55);
+  --text-3: rgba(255, 255, 255, 0.35);
+  --separator: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+
+.os-widget-numeral {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.os-widget-grid {
+  display: grid;
+  grid-template-columns: var(--widget-md);
+  gap: var(--widget-gap);
+  align-items: start;
+}
+
+@media (max-height: 840px) and (min-width: 1280px) {
+  .os-widget-grid {
+    grid-template-columns: var(--widget-md) var(--widget-sm);
+  }
+  .os-widget-slot-calendar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .os-widget-slot-pair {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .os-widget-slot-start {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .os-widget-slot-highlights {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Weather SVG Icon Colors (neutral & muted natural tones) */
+.os-weather-sun {
+  fill: #f6c453;
+}
+.os-weather-sun-ray {
+  stroke: #f6c453;
+}
+.os-weather-moon {
+  fill: #d8dee9;
+}
+.os-weather-cloud {
+  fill: rgba(242, 244, 248, 0.92);
+}
+.os-weather-fog-line {
+  stroke: rgba(226, 232, 240, 0.65);
+}
+.os-weather-rain-drop {
+  stroke: #7bb4e8;
+}
+.os-weather-bolt {
+  fill: #f3c85c;
+}
+.os-weather-snow-dot {
+  fill: #e8eef5;
+}
+
+.os-weather-range-track {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.os-weather-range-fill {
+  background: linear-gradient(90deg, #5ba4e6 0%, #7ec9a2 52%, #e6b85c 100%);
+}
+
+/* Analog Clock Dial Tokens */
+.os-clock-face {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(255, 255, 255, 0.16);
+}
+.os-clock-tick {
+  stroke: rgba(255, 255, 255, 0.28);
+}
+.os-clock-tick-major {
+  stroke: rgba(255, 255, 255, 0.72);
+}
+.os-clock-hand {
+  stroke: rgba(255, 255, 255, 0.92);
+}
+.os-clock-second-hand {
+  stroke: #ff453a;
+}
+.os-clock-second-dot {
+  fill: #ff453a;
+}
+html[data-theme="light"] .os-clock-app-dial .os-clock-face {
+  fill: rgba(0, 0, 0, 0.03);
+  stroke: rgba(0, 0, 0, 0.16);
+}
+html[data-theme="light"] .os-clock-app-dial .os-clock-tick {
+  stroke: rgba(0, 0, 0, 0.28);
+}
+html[data-theme="light"] .os-clock-app-dial .os-clock-tick-major {
+  stroke: rgba(0, 0, 0, 0.75);
+}
+html[data-theme="light"] .os-clock-app-dial .os-clock-hand {
+  stroke: rgba(0, 0, 0, 0.88);
+}
+
+/* App Icons SVG helpers for Weather & Clock windows */
+.os-svg-weather-bg {
+  fill: #243b55;
+}
+.os-svg-clock-bg {
+  fill: #1c1c1e;
+}
+.os-svg-clock-face {
+  fill: #f5f5f7;
+}
+.os-svg-clock-hand {
+  stroke: #1c1c1e;
+}
+
+/* Calendar Availability Blocks & Segmented Control */
+.os-cal-avail-block {
+  background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-left: 2.5px solid var(--accent);
+}
+
+.os-cal-today-col {
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.os-segmented {
+  background: var(--fill);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.os-segmented-item[data-active="true"] {
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.os-text-red {
+  color: var(--error);
+}
+
+.os-pdf-page-surface {
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

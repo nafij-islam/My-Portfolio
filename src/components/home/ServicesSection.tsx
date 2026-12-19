@@ -1,61 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Code2, 
-  ShoppingBag, 
-  Palette, 
-  Database, 
-  Globe, 
-  Layers, 
-  ArrowRight 
+import {
+  Code2,
+  ShoppingBag,
+  Palette,
+  Database,
+  Globe,
+  Layers,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { services, type ServiceIconName } from "@/data/services";
 
-const services = [
-  {
-    icon: Layers,
-    title: "Full Stack Web Development",
-    description:
-      "I build complete web applications with modern frontend interfaces, powerful backend systems, secure databases, and scalable architecture.",
-    features: ["React & Next.js", "Node.js & Express", "Database Architecture", "Scalable Systems"],
-  },
-  {
-    icon: Palette,
-    title: "Frontend Development",
-    description:
-      "I create responsive, fast, and interactive user interfaces using React, Next.js, JavaScript, and modern frontend technologies.",
-    features: ["React.js & Next.js", "TypeScript", "Tailwind CSS", "Performance & Core Web Vitals"],
-  },
-  {
-    icon: Database,
-    title: "Backend Development",
-    description:
-      "I develop secure APIs, databases, authentication systems, and backend solutions for modern applications.",
-    features: ["RESTful & GraphQL APIs", "Database Management", "Authentication & Security", "Server Integration"],
-  },
-  {
-    icon: ShoppingBag,
-    title: "Shopify Development",
-    description:
-      "I help businesses build professional Shopify stores with custom themes, integrations, optimization, and e-commerce solutions.",
-    features: ["Custom Liquid Themes", "App Integration", "Store Speed Optimization", "Conversion UX Design"],
-  },
-  {
-    icon: Globe,
-    title: "Bubble.io Development",
-    description:
-      "I create scalable no-code applications, SaaS platforms, dashboards, and business automation systems using Bubble.io.",
-    features: ["SaaS Platforms", "Complex Workflows", "Custom Database Design", "API Connectors"],
-  },
-  {
-    icon: Code2,
-    title: "Custom Software Development",
-    description:
-      "I transform business ideas into custom software solutions designed for performance and growth.",
-    features: ["SaaS Web Applications", "Digital Products", "Automation Systems", "Custom Web Solutions"],
-  },
-];
+const serviceIconMap: Record<ServiceIconName, LucideIcon> = {
+  layers: Layers,
+  palette: Palette,
+  database: Database,
+  "shopping-bag": ShoppingBag,
+  globe: Globe,
+  code: Code2,
+};
 
 const container = {
   hidden: { opacity: 0 },
@@ -83,10 +48,10 @@ export const ServicesSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+          <span className="text-[12px] font-semibold text-[var(--text-2)] mb-3 block">
             What I Do
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="text-[20px] font-semibold mb-3 text-[var(--text)]">
             Services I Offer
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -101,36 +66,39 @@ export const ServicesSection = () => {
           viewport={{ once: true }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
-          {services.map((service) => (
-            <motion.div
-              key={service.title}
-              variants={item}
-              className="group p-8 rounded-2xl glass hover:border-primary/50 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-primary flex items-center justify-center mb-6 shadow-lg">
-                  <service.icon className="text-primary-foreground" size={28} />
+          {services.map((service) => {
+            const Icon = serviceIconMap[service.icon];
+            return (
+              <motion.div
+                key={service.id}
+                variants={item}
+                className="os-card-interactive p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-[10px] bg-[var(--fill)] flex items-center justify-center mb-5">
+                    <Icon className="text-[var(--text)]" size={24} />
+                  </div>
+                  <h3 className="text-[16px] font-semibold mb-2 text-[var(--text)]">
+                    {service.title}
+                  </h3>
+                  <p className="text-[var(--text-2)] text-[13px] mb-5 leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-              <ul className="space-y-2 pt-4 border-t border-white/5">
-                {service.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-center gap-2 text-xs text-muted-foreground"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                <ul className="space-y-2 pt-4 border-t border-[var(--separator)]">
+                  {service.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-center gap-2 text-[12px] text-[var(--text-2)]"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-3)]" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
         </motion.div>
 
         <motion.div
@@ -142,9 +110,9 @@ export const ServicesSection = () => {
         >
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 text-primary hover:gap-3 transition-all font-medium"
+            className="text-[var(--accent)] hover:underline font-medium"
           >
-            Discuss Your Project <ArrowRight size={18} />
+            Discuss Your Project
           </Link>
         </motion.div>
       </div>

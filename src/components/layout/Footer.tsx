@@ -1,16 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Github, Linkedin, Twitter, Mail, Youtube, Facebook, MessageCircle } from "lucide-react";
+import {
+  Github,
+  Linkedin,
+  Twitter,
+  Mail,
+  Youtube,
+  Facebook,
+  MessageCircle,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  profile,
+  socialLinks,
+  type SocialPlatform,
+} from "@/data/profile";
 
-const socialLinks = [
-  { icon: Github, href: "https://github.com/nafij-islam/", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/nafij-islam/", label: "LinkedIn" },
-  { icon: Twitter, href: "https://x.com/nafij_islam1", label: "Twitter" },
-  { icon: Facebook, href: "https://www.facebook.com/nafijislam99", label: "Facebook" },
-  { icon: Youtube, href: "https://www.youtube.com/@LearnwithNafij", label: "YouTube" },
-  { icon: MessageCircle, href: "https://wa.me/8801633003462", label: "WhatsApp" },
-  { icon: Mail, href: "mailto:sahariannafis70@gmail.com", label: "Email" },
-];
+const socialIconMap: Record<SocialPlatform, LucideIcon> = {
+  github: Github,
+  linkedin: Linkedin,
+  twitter: Twitter,
+  facebook: Facebook,
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+  mail: Mail,
+};
 
 export const Footer = () => {
   return (
@@ -20,37 +34,40 @@ export const Footer = () => {
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link href="/" className="group py-1">
               <Image
-                src="/nafij-islam-logo.png"
-                alt="Nafij Islam"
+                src={profile.logoUrl}
+                alt={profile.name}
                 width={130}
                 height={45}
                 className="h-8 md:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
             <p className="text-muted-foreground text-sm">
-              Full-Stack & Shopify Developer
+              {profile.footerTagline}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-                aria-label={social.label}
-              >
-                <social.icon size={20} />
-              </a>
-            ))}
+            {socialLinks.map((social) => {
+              const Icon = socialIconMap[social.id];
+              return (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-lg bg-secondary/50 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
+                  aria-label={social.label}
+                >
+                  <Icon size={20} />
+                </a>
+              );
+            })}
           </div>
         </div>
 
         <div className="mt-8 pt-8 border-t border-border text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Nafij. All rights reserved.
+            © {new Date().getFullYear()} {profile.brand}. All rights reserved.
           </p>
         </div>
       </div>

@@ -1,53 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Sparkles, 
-  Code2, 
-  TrendingUp, 
-  Smartphone, 
-  Zap, 
-  MessageSquare 
+import {
+  Star,
+  Code2,
+  TrendingUp,
+  Smartphone,
+  Zap,
+  MessageSquare,
+  type LucideIcon,
 } from "lucide-react";
+import { valueProps, type ValuePropIconName } from "@/data/services";
 
-const valueProps = [
-  {
-    icon: Sparkles,
-    title: "Modern Technology",
-    description:
-      "Utilizing industry-standard frameworks like React, Next.js, Shopify Liquid, and Bubble.io to build future-proof digital products.",
-  },
-  {
-    icon: Code2,
-    title: "Clean & Scalable Code",
-    description:
-      "Writing maintainable, well-documented, and modular code that easily scales with your company's growth.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Business-Focused Development",
-    description:
-      "Aligning engineering architecture directly with your business goals to drive user engagement, conversion rates, and revenue.",
-  },
-  {
-    icon: Smartphone,
-    title: "Responsive Design",
-    description:
-      "Delivering pixel-perfect, fluid user experiences that look and function impeccably across mobile, tablet, and desktop devices.",
-  },
-  {
-    icon: Zap,
-    title: "Fast Performance",
-    description:
-      "Optimizing Core Web Vitals, asset caching, code splitting, and server responses for lightning-fast page loading speeds.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Reliable Communication",
-    description:
-      "Transparent milestones, proactive progress updates, and dependable on-time delivery tailored for international clients.",
-  },
-];
+const valuePropIconMap: Record<ValuePropIconName, LucideIcon> = {
+  sparkles: Star,
+  code: Code2,
+  "trending-up": TrendingUp,
+  smartphone: Smartphone,
+  zap: Zap,
+  "message-square": MessageSquare,
+};
 
 const container = {
   hidden: { opacity: 0 },
@@ -75,10 +47,10 @@ export const WhyChooseMeSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+          <span className="text-[12px] font-semibold text-[var(--text-2)] mb-3 block">
             Value Proposition
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="text-[20px] font-semibold mb-3 text-[var(--text)]">
             Why Choose Me?
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -93,23 +65,26 @@ export const WhyChooseMeSection = () => {
           viewport={{ once: true }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
-          {valueProps.map((prop) => (
-            <motion.div
-              key={prop.title}
-              variants={item}
-              className="p-8 rounded-2xl glass hover:border-primary/50 transition-all duration-300 group flex flex-col justify-start"
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                <prop.icon className="text-primary" size={24} />
-              </div>
-              <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-                {prop.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {prop.description}
-              </p>
-            </motion.div>
-          ))}
+          {valueProps.map((prop) => {
+            const Icon = valuePropIconMap[prop.icon];
+            return (
+              <motion.div
+                key={prop.id}
+                variants={item}
+                className="p-8 rounded-2xl glass hover:border-primary/50 transition-all duration-300 group flex flex-col justify-start"
+              >
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                  <Icon className="text-primary" size={24} />
+                </div>
+                <h3 className="text-[16px] font-semibold mb-2 text-[var(--text)]">
+                  {prop.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {prop.description}
+                </p>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

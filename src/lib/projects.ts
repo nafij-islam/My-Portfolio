@@ -1,17 +1,6 @@
-export interface ProjectItem {
-  id: number | string;
-  title: string;
-  subtitle: string;
-  problem: string;
-  solution: string;
-  result: string;
-  description: string;
-  tags: string[];
-  image: string;
-  liveUrl: string;
-  githubUrl: string;
-  category: string;
-}
+import type { ProjectItem } from "@/data/projects";
+
+export type { ProjectItem };
 
 export interface DbProjectRow {
   id: number | string;
