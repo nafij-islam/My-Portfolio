@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { profile } from "@/data/profile";
 import { GoogleGenAI, Modality, type LiveServerMessage, type Session } from "@google/genai";
 import {
   Mic,
@@ -14,6 +16,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { detectAssistantActions } from "@/components/apps/assistant/assistant-intents";
 import {
   PcmAudioPlayer,
   arrayBufferToBase64,
@@ -46,6 +49,8 @@ interface VoiceAssistantProps {
   hasGreetedRef: React.MutableRefObject<boolean>;
   onNavigateContact: () => void;
   onSwitchToText?: () => void;
+  onStatusChange?: (status: VoiceStatus) => void;
+  onOpenApp?: (appId: "photos" | "mail" | "resume") => void;
 }
 
 const MAX_SESSION_SECONDS = 180;
@@ -54,32 +59,32 @@ const SPEECH_RMS_THRESHOLD = 0.015;
 
 const STATE_STYLES: Record<
   VoiceStatus,
-  { label: string; dotClass: string; badgeClass: string }
+  { label: string; dotClass: string; textClass: string }
 > = {
   idle: {
     label: "Idle",
-    dotClass: "bg-muted-foreground",
-    badgeClass: "bg-secondary/60 text-muted-foreground border-white/10",
+    dotClass: "bg-[var(--text-3)]",
+    textClass: "text-[var(--text-2)]",
   },
   connecting: {
     label: "Connecting...",
-    dotClass: "bg-amber-400 motion-safe:animate-pulse",
-    badgeClass: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+    dotClass: "bg-[var(--text-2)]",
+    textClass: "text-[var(--text)]",
   },
   listening: {
     label: "Listening",
-    dotClass: "bg-green-500 motion-safe:animate-pulse",
-    badgeClass: "bg-green-500/10 text-green-300 border-green-500/30",
+    dotClass: "bg-[var(--accent)]",
+    textClass: "text-[var(--text)]",
   },
   speaking: {
     label: "Speaking",
-    dotClass: "bg-primary motion-safe:animate-pulse",
-    badgeClass: "bg-primary/15 text-primary border-primary/30",
+    dotClass: "bg-[var(--accent)]",
+    textClass: "text-[var(--text)]",
   },
   error: {
     label: "Error",
-    dotClass: "bg-destructive",
-    badgeClass: "bg-destructive/15 text-destructive border-destructive/30",
+    dotClass: "bg-[var(--error)]",
+    textClass: "text-[var(--error)]",
   },
 };
 
@@ -94,6 +99,8 @@ export default function VoiceAssistant({
   hasGreetedRef,
   onNavigateContact,
   onSwitchToText,
+  onStatusChange,
+  onOpenApp,
 }: VoiceAssistantProps) {
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const [isMuted, setIsMuted] = useState(false);
@@ -117,10 +124,14 @@ export default function VoiceAssistant({
   const activeAssistantEntryIdRef = useRef<string | null>(null);
   const transcriptEndRef = useRef<HTMLDivElement>(null);
 
-  const updateStatus = useCallback((next: VoiceStatus) => {
-    statusRef.current = next;
-    setStatus(next);
-  }, []);
+  const updateStatus = useCallback(
+    (next: VoiceStatus) => {
+      statusRef.current = next;
+      setStatus(next);
+      onStatusChange?.(next);
+    },
+    [onStatusChange]
+  );
 
   const clearTimers = useCallback(() => {
     if (sessionTimerRef.current) {
@@ -498,23 +509,52 @@ export default function VoiceAssistant({
   const badge = STATE_STYLES[status];
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
-      {/* Status & Timer Bar */}
-      <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between bg-background/40">
-        <span
-          className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-medium border ${badge.badgeClass}`}
-        >
+    <div className="flex-1 flex flex-col min-h-0 bg-[var(--bg)]">
+      {/* Status & Waveform Bar */}
+      <div className="px-4 py-2.5 border-b border-[var(--separator)] flex items-center justify-between bg-[var(--bg)]">
+        <div className="flex items-center gap-2.5">
           <span
-            aria-hidden="true"
-            className={`w-2 h-2 rounded-full ${badge.dotClass}`}
-          />
-          {badge.label}
-        </span>
+            className={`inline-flex items-center gap-2 text-[12px] font-medium ${badge.textClass}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`w-2 h-2 rounded-full ${badge.dotClass}`}
+            />
+            {badge.label}
+          </span>
+
+          {/* Simple macOS white/accent waveform indicator */}
+          <span aria-hidden="true" className="inline-flex items-center gap-[3px] h-5">
+            {[0.45, 0.85, 1, 0.7, 0.5].map((ratio, idx) => {
+              const barHeight =
+                status === "speaking"
+                  ? Math.round(6 + ratio * 12)
+                  : status === "listening"
+                    ? Math.round(5 + ratio * 8)
+                    : status === "connecting"
+                      ? 7
+                      : 4;
+              return (
+                <span
+                  key={idx}
+                  className={`w-[2.5px] rounded-full transition-[height] duration-300 ${
+                    status === "speaking"
+                      ? "bg-[var(--accent)]"
+                      : status === "listening" || status === "connecting"
+                        ? "bg-[var(--text)]"
+                        : "bg-[var(--text-3)]"
+                  }`}
+                  style={{ height: `${barHeight}px` }}
+                />
+              );
+            })}
+          </span>
+        </div>
 
         <div className="flex items-center gap-3">
           {isSessionActive && (
             <span
-              className="text-xs font-mono text-muted-foreground"
+              className="text-[12px] tabular-nums text-[var(--text-2)]"
               aria-label="Remaining session time"
             >
               {formatTime(remainingSeconds)}
@@ -524,7 +564,7 @@ export default function VoiceAssistant({
             <button
               type="button"
               onClick={onSwitchToText}
-              className="text-xs text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+              className="os-focus-ring rounded text-[12px] text-[var(--text-2)] hover:text-[var(--text)] transition-colors inline-flex items-center gap-1"
             >
               <MessageCircle size={13} />
               Text chat
@@ -534,22 +574,22 @@ export default function VoiceAssistant({
       </div>
 
       {/* Transcript / Pre-Start / Error Body */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin">
+      <div className="os-scroll flex-1 overflow-y-auto p-4 space-y-3">
         {transcript.length === 0 && status !== "error" && (
           <div className="space-y-3 my-auto pt-2">
-            <div className="p-3.5 rounded-xl bg-secondary/40 border border-white/10 space-y-2">
-              <p className="text-sm font-medium text-foreground">
+            <div className="os-card p-3.5 space-y-1.5">
+              <p className="text-[13px] font-medium text-[var(--text)]">
                 Talk with Nafij&apos;s AI Voice Assistant
               </p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-[12px] text-[var(--text-2)] leading-relaxed">
                 Ask in English or Bangla about Nafij&apos;s skills, services,
                 Shopify &amp; Bubble.io projects, experience, or contact details.
               </p>
             </div>
 
             {!isSessionActive && (
-              <div className="p-3 rounded-xl bg-primary/5 border border-primary/20">
-                <p className="text-xs text-muted-foreground leading-relaxed">
+              <div className="os-card p-3">
+                <p className="text-[12px] text-[var(--text-2)] leading-relaxed">
                   This is an AI assistant for users 18+. Audio is processed by
                   Google AI. Please don&apos;t share sensitive information.
                 </p>
@@ -557,43 +597,80 @@ export default function VoiceAssistant({
             )}
 
             {statusNotice && !isSessionActive && (
-              <p className="text-xs text-center text-muted-foreground pt-1">
+              <p className="text-[12px] text-center text-[var(--text-2)] pt-1">
                 {statusNotice}
               </p>
             )}
           </div>
         )}
 
-        {transcript.map((entry) => (
-          <div
-            key={entry.id}
-            className={`flex ${
-              entry.role === "user" ? "justify-end" : "justify-start"
-            }`}
-          >
+        {transcript.map((entry) => {
+          const actions =
+            entry.role === "assistant" && onOpenApp
+              ? detectAssistantActions(entry.text)
+              : [];
+          return (
             <div
-              className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-xs sm:text-sm leading-relaxed ${
-                entry.role === "user"
-                  ? "bg-primary text-primary-foreground rounded-tr-none"
-                  : "bg-secondary/70 text-foreground border border-white/10 rounded-tl-none"
+              key={entry.id}
+              className={`flex flex-col ${
+                entry.role === "user" ? "items-end" : "items-start"
               }`}
             >
-              <span className="block text-[10px] opacity-75 font-medium mb-0.5">
-                {entry.role === "user" ? "You" : "AI Assistant"}
-              </span>
-              {entry.text}
+              <div
+                className={`flex items-end gap-2 max-w-[88%] ${
+                  entry.role === "user" ? "justify-end" : "justify-start"
+                }`}
+              >
+                {entry.role === "assistant" && (
+                  <Image
+                    src={profile.avatar128Url}
+                    alt={profile.avatarAlt}
+                    width={24}
+                    height={24}
+                    sizes="24px"
+                    className="h-6 w-6 shrink-0 rounded-full object-cover"
+                  />
+                )}
+                <div
+                  className={`rounded-[14px] px-3.5 py-2 text-[13px] leading-relaxed ${
+                    entry.role === "user"
+                      ? "bg-[var(--accent)] text-primary-foreground rounded-br-[4px]"
+                      : "os-card text-[var(--text)] rounded-bl-[4px]"
+                  }`}
+                >
+                  <span className="block text-[10px] opacity-75 font-medium mb-0.5">
+                    {entry.role === "user" ? "You" : "AI Assistant"}
+                  </span>
+                  {entry.text}
+                </div>
+              </div>
+
+              {actions.length > 0 && onOpenApp && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {actions.map((act) => (
+                    <button
+                      key={act.appId}
+                      type="button"
+                      onClick={() => onOpenApp(act.appId)}
+                      className="os-btn-secondary os-focus-ring px-2.5 py-1 text-[12px]"
+                    >
+                      {act.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         {status === "error" && errorMessage && (
-          <div className="p-3.5 rounded-xl bg-destructive/10 border border-destructive/30 space-y-3">
+          <div className="os-card border-[var(--error)]/40 p-3.5 space-y-3">
             <div className="flex items-start gap-2.5">
               <AlertCircle
-                size={18}
-                className="text-destructive shrink-0 mt-0.5"
+                size={16}
+                className="text-[var(--error)] shrink-0 mt-0.5"
               />
-              <p className="text-xs text-foreground leading-relaxed">
+              <p className="text-[12px] text-[var(--text)] leading-relaxed">
                 {errorMessage}
               </p>
             </div>
@@ -603,23 +680,34 @@ export default function VoiceAssistant({
                 href="https://wa.me/8801633003462"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-500 text-white text-xs font-medium hover:bg-green-600 transition-colors"
+                className="os-btn-secondary os-focus-ring inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px]"
               >
                 <FaWhatsapp size={14} />
                 WhatsApp
               </a>
-              <Link
-                href="/contact"
-                onClick={onNavigateContact}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-foreground border border-white/10 text-xs font-medium hover:border-primary/40 transition-colors"
-              >
-                <Mail size={14} />
-                Contact Page
-              </Link>
+              {onOpenApp ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenApp("mail")}
+                  className="os-btn-secondary os-focus-ring inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px]"
+                >
+                  <Mail size={14} />
+                  Open Contact
+                </button>
+              ) : (
+                <Link
+                  href="/contact"
+                  onClick={onNavigateContact}
+                  className="os-btn-secondary os-focus-ring inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px]"
+                >
+                  <Mail size={14} />
+                  Contact Page
+                </Link>
+              )}
               <button
                 type="button"
                 onClick={() => void startSession()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/30 text-xs font-medium hover:bg-primary/25 transition-colors"
+                className="os-btn-primary os-focus-ring inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px]"
               >
                 <RotateCcw size={13} />
                 Try Again
@@ -632,14 +720,14 @@ export default function VoiceAssistant({
       </div>
 
       {/* Bottom Action Controls */}
-      <div className="p-3.5 border-t border-white/10 bg-background/90 flex items-center justify-center gap-3">
+      <div className="os-sidebar p-3.5 border-r-0 border-t border-[var(--separator)] flex items-center justify-center gap-3">
         {!isSessionActive ? (
           <button
             type="button"
             onClick={() => void startSession()}
-            className="w-full py-2.5 px-4 rounded-xl bg-primary text-primary-foreground font-medium text-sm inline-flex items-center justify-center gap-2 glow-primary hover:opacity-95 transition-opacity"
+            className="os-btn-primary os-focus-ring w-full py-2 px-4 inline-flex items-center justify-center gap-2"
           >
-            <Play size={16} />
+            <Play size={15} />
             Start Voice Chat
           </button>
         ) : (
@@ -648,22 +736,22 @@ export default function VoiceAssistant({
               type="button"
               onClick={handleToggleMute}
               disabled={status === "connecting"}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 border transition-colors disabled:opacity-50 ${
+              className={`os-focus-ring flex-1 py-2 px-3 rounded-[6px] text-[13px] font-medium inline-flex items-center justify-center gap-2 border transition-colors disabled:opacity-50 ${
                 isMuted
-                  ? "bg-amber-500/15 text-amber-300 border-amber-500/40"
-                  : "bg-secondary/70 text-foreground border-white/10 hover:border-primary/40"
+                  ? "border-[var(--accent)] bg-[var(--fill-hover)] text-[var(--text)]"
+                  : "border-[var(--separator)] bg-[var(--bg-elevated)] text-[var(--text)] hover:bg-[var(--fill-hover)]"
               }`}
             >
-              {isMuted ? <MicOff size={16} /> : <Mic size={16} />}
+              {isMuted ? <MicOff size={15} /> : <Mic size={15} />}
               {isMuted ? "Unmute" : "Mute"}
             </button>
 
             <button
               type="button"
               onClick={handleEndSession}
-              className="flex-1 py-2.5 px-3 rounded-xl bg-destructive text-destructive-foreground text-sm font-medium inline-flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
+              className="os-btn-danger os-focus-ring flex-1 py-2 px-3 inline-flex items-center justify-center gap-2"
             >
-              <PhoneOff size={16} />
+              <PhoneOff size={15} />
               End
             </button>
           </>

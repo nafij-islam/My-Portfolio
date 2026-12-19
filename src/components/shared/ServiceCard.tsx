@@ -25,21 +25,21 @@ export function ServiceCard({ title, subtitle, icon, className }: ServiceCardPro
   return (
     <div
       className={cn(
-        "flex items-center gap-3.5 px-4 py-3.5 rounded-xl glass border border-border/60 hover:border-primary/40 transition-colors duration-200",
+        "os-card-interactive flex items-center gap-3.5 px-4 py-3.5",
         className
       )}
     >
       <div
         aria-hidden="true"
-        className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0"
+        className="w-10 h-10 rounded-[8px] bg-[var(--fill)] flex items-center justify-center shrink-0"
       >
-        <Icon className="text-primary" size={20} />
+        <Icon className="text-[var(--text)]" size={18} />
       </div>
       <div className="min-w-0 text-left">
-        <h3 className="font-semibold text-sm text-foreground leading-snug">
+        <h3 className="font-semibold text-[14px] text-[var(--text)] leading-snug">
           {title}
         </h3>
-        <p className="text-xs text-muted-foreground leading-snug mt-0.5">
+        <p className="text-[12px] text-[var(--text-2)] leading-snug mt-0.5">
           {subtitle}
         </p>
       </div>

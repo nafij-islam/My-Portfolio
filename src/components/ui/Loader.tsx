@@ -64,13 +64,13 @@ const Loader = ({ onFinish }: LoaderProps) => {
     >
       <p
         ref={textRef}
-        className="text-[#01D3E8] text-3xl tracking-[8px] font-semibold"
+        className="text-[var(--text)] text-[20px] font-semibold"
       >
         LOADING
       </p>
 
-      <div className="w-40 h-[2px] bg-white/10 mt-6 overflow-hidden rounded-full">
-        <div ref={lineRef} className="h-full bg-[#01D3E8] rounded-full" />
+      <div className="w-40 h-[2px] bg-[var(--fill)] mt-6 overflow-hidden rounded-full">
+        <div ref={lineRef} className="h-full bg-[var(--accent)] rounded-full" />
       </div>
     </div>
   );

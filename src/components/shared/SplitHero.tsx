@@ -29,7 +29,7 @@ export function SplitHero({ children }: SplitHeroProps) {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <ProfileImage
-              priority
+              priority={false}
               sizes="(max-width: 1023px) 92vw, 45vw"
             />
           </motion.div>

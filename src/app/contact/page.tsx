@@ -4,26 +4,49 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Send, Mail, MapPin, Phone, Github, Linkedin, Facebook, Twitter, Youtube } from "lucide-react";
+import {
+  Send,
+  Mail,
+  MapPin,
+  Phone,
+  Github,
+  Linkedin,
+  Facebook,
+  Twitter,
+  Youtube,
+  MessageCircle,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import {
+  contactDetails,
+  socialLinks,
+  type ContactIconName,
+  type SocialPlatform,
+} from "@/data/profile";
 
-const contactInfo = [
-  { icon: Mail, label: "Email", value: "sahariannafis70@gmail.com", href: "mailto:sahariannafis70@gmail.com" },
-  { icon: MapPin, label: "Location", value: "Dhaka, Bangladesh", href: "#" },
-  { icon: Phone, label: "Phone", value: "+8801633003462", href: "tel:+8801633003462" },
-];
+const contactIconMap: Record<ContactIconName, LucideIcon> = {
+  mail: Mail,
+  "map-pin": MapPin,
+  phone: Phone,
+};
 
-const socialLinks = [
-  { icon: Github, href: "https://github.com/nafij-islam/", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/nafij-islam/", label: "LinkedIn" },
-  { icon: Twitter, href: "https://x.com/nafij_islam1", label: "Twitter" },
-  { icon: Facebook, href: "https://www.facebook.com/nafijislam99", label: "Facebook" },
-  { icon: Youtube, href: "https://www.youtube.com/@LearnwithNafij", label: "Youtube" },
-  { icon: Mail, href: "mailto:sahariannafis70@gmail.com", label: "Email" },
-];
+const socialIconMap: Record<SocialPlatform, LucideIcon> = {
+  github: Github,
+  linkedin: Linkedin,
+  twitter: Twitter,
+  facebook: Facebook,
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+  mail: Mail,
+};
+
+const contactSocialLinks = socialLinks.filter(
+  (social) => social.id !== "whatsapp"
+);
 
 export default function Contact() {
   const { toast } = useToast();
@@ -34,7 +57,7 @@ export default function Contact() {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    
+
     // Web3Forms Access Key is set here
     formData.append("access_key", "cb103f91-951a-4ea7-aaf3-8c621919551e");
 
@@ -44,7 +67,10 @@ export default function Contact() {
         body: formData,
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
 
       if (data.success) {
         toast({
@@ -82,14 +108,14 @@ export default function Contact() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+              <span className="text-[12px] font-semibold text-[var(--text-2)] mb-3 block">
                 Contact
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                Let's Build Something <span className="text-gradient">Amazing Together</span>
+              <h1 className="text-[20px] font-semibold mb-4 text-[var(--text)]">
+                Let&apos;s Build Something Together
               </h1>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-                Looking for a professional web developer, full stack developer, Shopify developer, or Bubble.io expert? Let's discuss your project and create a powerful digital solution.
+                Looking for a professional web developer, full stack developer, Shopify developer, or Bubble.io expert? Let&apos;s discuss your project and create a powerful digital solution.
               </p>
             </motion.div>
 
@@ -104,31 +130,44 @@ export default function Contact() {
                   Get In Touch
                 </h2>
                 <p className="text-muted-foreground mb-8">
-                  I'm currently available for freelance work and full-time
+                  I&apos;m currently available for freelance work and full-time
                   opportunities. If you have a project that needs some creative
-                  touch, I'd love to hear about it.
+                  touch, I&apos;d love to hear about it.
                 </p>
 
                 <div className="space-y-6 mb-10">
-                  {contactInfo.map((info) => (
-                    <a
-                      key={info.label}
-                      href={info.href}
-                      className="flex items-center gap-4 group"
-                    >
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <info.icon className="text-primary" size={22} />
+                  {contactDetails.map((info) => {
+                    const Icon = contactIconMap[info.icon];
+                    const inner = (
+                      <>
+                        <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                          <Icon className="text-primary" size={22} />
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground">
+                            {info.label}
+                          </p>
+                          <p className="font-medium group-hover:text-primary transition-colors">
+                            {info.value}
+                          </p>
+                        </div>
+                      </>
+                    );
+
+                    return info.href ? (
+                      <a
+                        key={info.id}
+                        href={info.href}
+                        className="flex items-center gap-4 group"
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div key={info.id} className="flex items-center gap-4">
+                        {inner}
                       </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">
-                          {info.label}
-                        </p>
-                        <p className="font-medium group-hover:text-primary transition-colors">
-                          {info.value}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div>
@@ -136,18 +175,21 @@ export default function Contact() {
                     Follow Me
                   </h3>
                   <div className="flex gap-4">
-                    {socialLinks.map((social) => (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-12 h-12 rounded-xl bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-                        aria-label={social.label}
-                      >
-                        <social.icon size={22} />
-                      </a>
-                    ))}
+                    {contactSocialLinks.map((social) => {
+                      const SocialIcon = socialIconMap[social.id];
+                      return (
+                        <a
+                          key={social.id}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-12 h-12 rounded-xl bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
+                          aria-label={social.label}
+                        >
+                          <SocialIcon size={22} />
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               </motion.div>
@@ -218,7 +260,7 @@ export default function Contact() {
                   <Button
                     type="submit"
                     size="lg"
-                    className="w-full glow-primary"
+                    className="w-full"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Sending..." : (

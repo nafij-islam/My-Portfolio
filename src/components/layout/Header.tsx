@@ -7,13 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Projects", path: "/projects" },
-  { name: "Contact", path: "/contact" },
-];
+import { navLinks, profile } from "@/data/profile";
 
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,11 +19,10 @@ export const Header = () => {
         <nav className="flex items-center justify-between h-16 md:h-20">
           <Link href="/" className="flex items-center group py-1">
             <Image
-              src="/nafij-islam-logo.png"
-              alt="Nafij Islam"
+              src={profile.logoUrl}
+              alt={profile.name}
               width={160}
               height={55}
-              priority
               className="h-9 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>

@@ -2,36 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
-
-const reviews = [
-  {
-    id: 1,
-    name: "Sarah Johnson",
-    role: "CEO, TechStart E-Commerce",
-    content:
-      "Nafij delivered an exceptional custom Shopify store that exceeded our expectations. His Liquid coding skills, performance optimization, and proactive communication made our international launch seamless and profitable.",
-    rating: 5,
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-  },
-  {
-    id: 2,
-    name: "Michael Chen",
-    role: "Founder, SaaS Facility Hub",
-    content:
-      "Working with Nafij on our Bubble.io SaaS platform was an outstanding experience. He built complex workflows, calendar scheduling, and database systems with remarkable speed and precision. A top-tier developer!",
-    rating: 5,
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-  },
-  {
-    id: 3,
-    name: "Emily Davis",
-    role: "Product Lead, Digital Ventures",
-    content:
-      "The full-stack Next.js web application Nafij engineered is blazing fast, fully responsive, and beautifully architected. His dedication to clean code and prompt communication made all the difference.",
-    rating: 5,
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-  },
-];
+import { testimonials } from "@/data/testimonials";
 
 const container = {
   hidden: { opacity: 0 },
@@ -59,10 +30,10 @@ export const ReviewsSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+          <span className="text-[12px] font-semibold text-[var(--text-2)] mb-3 block">
             Client Testimonials
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="text-[20px] font-semibold mb-3 text-[var(--text)]">
             What Clients Say
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -77,7 +48,7 @@ export const ReviewsSection = () => {
           viewport={{ once: true }}
           className="grid md:grid-cols-3 gap-6 lg:gap-8"
         >
-          {reviews.map((review) => (
+          {testimonials.map((review) => (
             <motion.div
               key={review.id}
               variants={item}
@@ -95,7 +66,7 @@ export const ReviewsSection = () => {
                   ))}
                 </div>
                 <p className="text-muted-foreground text-sm mb-6 relative z-10 leading-relaxed italic">
-                  "{review.content}"
+                  &quot;{review.content}&quot;
                 </p>
               </div>
               <div className="flex items-center gap-4 pt-4 border-t border-white/5">

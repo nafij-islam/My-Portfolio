@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -12,80 +13,31 @@ import {
   Heart,
   Briefcase,
   GraduationCap,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SplitHero } from "@/components/shared/SplitHero";
 import Link from "next/link";
+import {
+  journeyItems,
+  profile,
+  profileStats,
+  type JourneyIconName,
+  type ProfileStatIconName,
+} from "@/data/profile";
 
-const stats = [
-  { icon: Award, value: "50+", label: "Projects Completed" },
-  { icon: Users, value: "40+", label: "Happy Clients" },
-  { icon: Coffee, value: "1000+", label: "Cups of Coffee" },
-  { icon: Heart, value: "100%", label: "Dedication" },
-];
+const statIconMap: Record<ProfileStatIconName, LucideIcon> = {
+  award: Award,
+  users: Users,
+  coffee: Coffee,
+  heart: Heart,
+};
 
-const journeyItems = [
-  {
-    id: 1,
-    year: "2024 - Present",
-    title: "Full-Stack Developer",
-    company: "Freelance & Personal Projects",
-    description:
-      "Building responsive and modern web applications using React, Next.js, Tailwind CSS, and robust full-stack technologies.",
-    icon: Code2,
-    color: "from-orange-500 to-amber-500",
-  },
-  {
-    id: 2,
-    year: "2024 - Present",
-    title: "Backend Developer",
-    company: "Freelance & Personal Projects",
-    description:
-      "Working with backend technologies, APIs, databases, and full-stack application development.",
-    icon: Code2,
-    color: "from-green-500 to-emerald-500",
-  },
-  {
-    id: 3,
-    year: "2025 - Present",
-    title: "Shopify Developer",
-    company: "E-commerce Projects",
-    description:
-      "Developing and customizing Shopify stores with custom themes, Liquid, and modern e-commerce solutions.",
-    icon: ShoppingBag,
-    color: "from-violet-500 to-purple-500",
-  },
-  {
-    id: 4,
-    year: "2025 - Present",
-    title: "Bubble.io Developer",
-    company: "No-Code Web Applications",
-    description:
-      "Creating scalable no-code web applications and automation systems using Bubble.io.",
-    icon: Code2,
-    color: "from-pink-500 to-rose-500",
-  },
-  {
-    id: 5,
-    year: "2023 - 2024",
-    title: "Computer Course",
-    company: "Habiganj Polytechnic Institute",
-    description:
-      "Completed a computer course with practical training in basic computing and IT skills.",
-    icon: GraduationCap,
-    color: "from-blue-500 to-indigo-500",
-  },
-  {
-    id: 6,
-    year: "2023 - 2024",
-    title: "HSC (Higher Secondary Certificate)",
-    company: "Kamalganj Govt. College",
-    description:
-      "Completed HSC in 2024 with a GPA of 3.75 in Business Studies.",
-    icon: GraduationCap,
-    color: "from-orange-500 to-amber-500",
-  },
-];
+const journeyIconMap: Record<JourneyIconName, LucideIcon> = {
+  code: Code2,
+  "shopping-bag": ShoppingBag,
+  "graduation-cap": GraduationCap,
+};
 
 export default function About() {
   return (
@@ -95,35 +47,34 @@ export default function About() {
       <main className="pt-24 md:pt-32">
         {/* Hero Section */}
         <SplitHero>
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+          <span className="text-[12px] font-semibold text-[var(--text-2)] mb-3 block">
             About Me
           </span>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Building Modern
+          <h1 className="text-[20px] font-semibold mb-4 text-[var(--text)]">
+            {profile.aboutHeadlinePrimary}
             <br />
-            <span className="text-gradient">Web Experiences</span>
+            {profile.aboutHeadlineAccent}
           </h1>
 
-          <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-            I am Nafij Islam, a passionate Full Stack Developer and Web Developer from Bangladesh. I specialize in creating modern, fast, and scalable digital solutions using the latest web technologies.
-          </p>
+          {profile.aboutParagraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className={`text-muted-foreground leading-relaxed ${
+                index === 0 ? "text-lg mb-6" : index === profile.aboutParagraphs.length - 1 ? "mb-8" : "mb-6"
+              }`}
+            >
+              {paragraph}
+            </p>
+          ))}
 
-          <p className="text-muted-foreground mb-6 leading-relaxed">
-            My expertise includes frontend development, backend development, Shopify development, Bubble.io applications, SaaS platforms, and custom web solutions.
-          </p>
-
-          <p className="text-muted-foreground mb-8 leading-relaxed">
-            I help startups, entrepreneurs, and businesses transform ideas into powerful digital products through clean code, modern design, and performance-focused development.
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <Button size="lg" className="glow-primary" asChild>
+          <div className="flex flex-wrap gap-3">
+            <Button size="lg" className="os-btn-primary" asChild>
               <Link href="/contact">Get In Touch</Link>
             </Button>
 
-            <Button size="lg" variant="outline" asChild>
-              <a href="/NAFIJ-ISLAM-RESUME.pdf" download="NAFIJ-ISLAM-RESUME.pdf">
+            <Button size="lg" variant="secondary" asChild>
+              <a href={profile.resumeUrl} download={profile.resumeFilename}>
                 Download CV
               </a>
             </Button>
@@ -137,26 +88,35 @@ export default function About() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6"
+              className="grid grid-cols-2 gap-6"
             >
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center p-6 glass rounded-2xl"
-                >
-                  <stat.icon className="w-8 h-8 text-primary mx-auto mb-4" />
-                  <p className="text-3xl md:text-4xl font-bold text-gradient">
-                    {stat.value}
-                  </p>
-                  <p className="text-muted-foreground text-sm mt-2">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
+              {profileStats
+                .filter(
+                  (s) =>
+                    !s.label.toLowerCase().includes("coffee") &&
+                    !s.label.toLowerCase().includes("dedication")
+                )
+                .map((stat, index) => {
+                  const StatIcon = statIconMap[stat.icon];
+                  return (
+                    <motion.div
+                      key={stat.label}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                      className="os-card text-center p-6"
+                    >
+                      <StatIcon className="w-6 h-6 text-[var(--text-2)] mx-auto mb-3" />
+                      <p className="text-[20px] font-semibold text-[var(--text)]">
+                        {stat.value}
+                      </p>
+                      <p className="text-[var(--text-2)] text-[12px] mt-1">
+                        {stat.label}
+                      </p>
+                    </motion.div>
+                  );
+                })}
             </motion.div>
           </div>
         </section>
@@ -170,81 +130,72 @@ export default function About() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
+              <span className="text-[12px] font-semibold text-[var(--text-2)] mb-3 block">
                 My Journey
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
+              <h2 className="text-[20px] font-semibold text-[var(--text)]">
                 Experience & Education
               </h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-              {journeyItems.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.5 }}
-                  className="group relative"
-                >
-                  <div className="relative glass rounded-3xl p-6 lg:p-8 h-full border border-white/5 hover:border-primary/30 transition-all duration-500 overflow-hidden">
-                    {/* Background gradient */}
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}
-                    />
+              {journeyItems.map((item, index) => {
+                const JourneyIcon = journeyIconMap[item.icon];
+                return (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.15, duration: 0.5 }}
+                    className="group relative"
+                  >
+                    <div className="os-card relative p-6 h-full">
+                      {/* Year badge */}
+                      <div className="flex items-center justify-between mb-5">
+                        <span className="os-tag inline-flex items-center gap-1.5 px-3 py-1 text-[12px] font-medium text-[var(--text)]">
+                          <Briefcase size={13} />
+                          {item.year}
+                        </span>
 
-                    {/* Year badge */}
-                    <div className="flex items-center justify-between mb-6">
-                      <span
-                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r ${item.color} text-white text-sm font-medium shadow-lg`}
-                      >
-                        <Briefcase size={14} />
-                        {item.year}
-                      </span>
+                        <div className="w-10 h-10 rounded-[8px] bg-[var(--fill)] flex items-center justify-center">
+                          <JourneyIcon size={20} className="text-[var(--text-2)]" />
+                        </div>
+                      </div>
 
-                      <motion.div
-                        whileHover={{ rotate: 360, scale: 1.1 }}
-                        transition={{ duration: 0.5 }}
-                        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg`}
-                      >
-                        <item.icon size={24} className="text-white" />
-                      </motion.div>
+                      {/* Content */}
+                      <div>
+                        <h3 className="text-[16px] font-semibold mb-1.5 text-[var(--text)]">
+                          {item.title}
+                        </h3>
+                        <p className="text-[var(--text-2)] text-[13px] font-medium mb-3">
+                          {item.company}
+                        </p>
+                        <p className="text-[var(--text-2)] text-[13px] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-
-                    {/* Content */}
-                    <div className="relative z-10">
-                      <h3 className="text-xl lg:text-2xl font-bold mb-2 group-hover:text-primary transition-colors duration-300">
-                        {item.title}
-                      </h3>
-                      <p className="text-primary/80 font-medium mb-4">
-                        {item.company}
-                      </p>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-
-                    {/* Decorative */}
-                    <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-2xl group-hover:scale-150 transition-transform duration-700" />
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </div>
 
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="mt-16 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
-            />
-            <div className="pt-20">
-              <h2 className="text-3xl text-center pb-5 md:pb-10 lg:pb-10 md:text-4xl lg:text-5xl font-bold">
-                THE MISSION
+            <div className="mt-12 h-px bg-[var(--separator)]" />
+            <div className="pt-14">
+              <h2 className="text-[20px] text-center pb-6 font-semibold text-[var(--text)]">
+                The Mission
               </h2>
               <div>
-                <img className="rounded-2xl w-full" src="/bannerimg.jpeg" alt="Nafij Islam Web Development & Digital Mission" />
+                <Image
+                  src={profile.missionBannerUrl}
+                  alt="Nafij Islam Web Development & Digital Mission"
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  sizes="(max-width: 1023px) 92vw, 1100px"
+                  className="rounded-2xl w-full h-auto"
+                />
               </div>
             </div>
           </div>
